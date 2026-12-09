@@ -6,7 +6,7 @@ import logo from '../../assets/logo.png'
 import { useAuth } from '../../auth/AuthContext'
 import Field from '../components/Field'
 import { ErrorBanner } from '../components/Feedback'
-import { errorMessage } from '../errors'
+import { errorMessage } from '../../utils/errors'
 import { hasErrors, isEmail } from '../validation'
 import type { FormErrors } from '../validation'
 

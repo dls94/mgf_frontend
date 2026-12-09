@@ -4,7 +4,7 @@ import type { FormEvent } from 'react'
 import { releasesApi } from '../../../services/api/admin'
 import type { Release, Track } from '../../../types/release'
 import { ErrorBanner, SuccessBanner } from '../../components/Feedback'
-import { errorMessage } from '../../errors'
+import { errorMessage } from '../../../utils/errors'
 import { emptyToNull, formatDuration, parseDuration } from '../../validation'
 
 interface TrackRow {

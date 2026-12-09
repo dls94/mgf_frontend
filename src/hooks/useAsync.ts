@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 
-import { errorMessage } from './errors'
+import { errorMessage } from '../utils/errors'
 
 interface AsyncState<T> {
   data: T | null

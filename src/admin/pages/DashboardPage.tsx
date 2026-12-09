@@ -9,7 +9,7 @@ import {
 } from '../../services/api/admin'
 import { ErrorBanner, Loading } from '../components/Feedback'
 import { formatDateTime } from '../format'
-import { useAsync } from '../useAsync'
+import { useAsync } from '../../hooks/useAsync'
 
 async function loadDashboard() {
   const [artists, releases, events, news, messages, featured] = await Promise.all([

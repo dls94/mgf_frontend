@@ -1,0 +1,66 @@
+.load-state {
+  margin: 0;
+  padding: var(--space-md);
+  color: inherit;
+  font-size: 0.95rem;
+  text-align: center;
+  border: 1px dashed currentColor;
+  border-radius: 4px;
+  opacity: 0.8;
+}
+
+.load-state--loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-style: solid;
+  border-color: transparent;
+}
+
+.load-state__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-gold-button);
+  animation: load-state-pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes load-state-pulse {
+  from {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.load-state--error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  opacity: 1;
+}
+
+.load-state--error p {
+  margin: 0;
+}
+
+.load-state__retry {
+  padding: 0.4rem 1rem;
+  color: var(--color-navy);
+  background: var(--color-gold-button);
+  border: 0;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .load-state__dot {
+    animation: none;
+  }
+}

@@ -5,7 +5,7 @@ import { messagesApi } from '../../../services/api/admin'
 import type { ContactMessage } from '../../../types/contact'
 import ConfirmButton from '../../components/ConfirmButton'
 import { ErrorBanner, Loading } from '../../components/Feedback'
-import { errorMessage } from '../../errors'
+import { errorMessage } from '../../../utils/errors'
 import { formatDateTime } from '../../format'
 
 function MessageDetailPage() {

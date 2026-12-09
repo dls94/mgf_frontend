@@ -19,6 +19,10 @@ vi.mock('./pages/Events/Events', () => ({
   default: () => <h1>Événements</h1>,
 }))
 
+vi.mock('./pages/Contact/Contact', () => ({
+  default: () => <h1>Contact</h1>,
+}))
+
 vi.mock('./admin/pages/DashboardPage', () => ({
   default: () => <h1>Tableau de bord</h1>,
 }))
@@ -50,6 +54,48 @@ describe('App', () => {
         name: /artistes/i,
       }),
     ).toBeInTheDocument()
+  })
+
+  it('affiche le pied de page sur la vitrine', () => {
+    window.history.pushState({}, '', '/')
+
+    render(<App />)
+
+    expect(screen.getByRole('contentinfo')).toBeInTheDocument()
+  })
+
+  it('affiche la page contact', () => {
+    window.history.pushState({}, '', '/contact')
+
+    render(<App />)
+
+    expect(screen.getByRole('heading', { level: 1, name: /contact/i })).toBeInTheDocument()
+  })
+
+  it('affiche les mentions légales', () => {
+    window.history.pushState({}, '', '/mentions-legales')
+
+    render(<App />)
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: /mentions légales/i }),
+    ).toBeInTheDocument()
+  })
+
+  it('n’affiche pas le pied de page de la vitrine dans le back-office', () => {
+    window.history.pushState({}, '', '/admin')
+
+    render(<App />)
+
+    expect(screen.queryByText(/music label/i)).not.toBeInTheDocument()
+  })
+
+  it('affiche une page introuvable pour une adresse inconnue', () => {
+    window.history.pushState({}, '', '/nimporte-quoi')
+
+    render(<App />)
+
+    expect(screen.getByRole('heading', { level: 1, name: /page introuvable/i })).toBeInTheDocument()
   })
 
   it('envoie un visiteur du back-office vers la page de connexion', () => {

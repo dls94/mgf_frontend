@@ -6,9 +6,9 @@ import type { Release } from '../../../types/release'
 import ConfirmButton from '../../components/ConfirmButton'
 import { ErrorBanner, Loading } from '../../components/Feedback'
 import StatusBadge from '../../components/StatusBadge'
-import { errorMessage } from '../../errors'
+import { errorMessage } from '../../../utils/errors'
 import { RELEASE_TYPE_LABELS, formatDate } from '../../format'
-import { useAsync } from '../../useAsync'
+import { useAsync } from '../../../hooks/useAsync'
 import { useArtists } from '../../useArtistNames'
 
 function ReleaseListPage() {

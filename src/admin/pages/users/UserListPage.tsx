@@ -5,9 +5,9 @@ import { useAuth } from '../../../auth/AuthContext'
 import { usersApi } from '../../../services/api/admin'
 import ConfirmButton from '../../components/ConfirmButton'
 import { ErrorBanner, Loading } from '../../components/Feedback'
-import { errorMessage } from '../../errors'
+import { errorMessage } from '../../../utils/errors'
 import { ROLE_LABELS } from '../../format'
-import { useAsync } from '../../useAsync'
+import { useAsync } from '../../../hooks/useAsync'
 import { useArtists } from '../../useArtistNames'
 
 function UserListPage() {

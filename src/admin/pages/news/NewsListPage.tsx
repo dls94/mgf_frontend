@@ -6,9 +6,9 @@ import type { News } from '../../../types/news'
 import ConfirmButton from '../../components/ConfirmButton'
 import { ErrorBanner, Loading } from '../../components/Feedback'
 import StatusBadge from '../../components/StatusBadge'
-import { errorMessage } from '../../errors'
+import { errorMessage } from '../../../utils/errors'
 import { formatDate } from '../../format'
-import { useAsync } from '../../useAsync'
+import { useAsync } from '../../../hooks/useAsync'
 
 function NewsListPage() {
   const { data, error, loading, setData } = useAsync(newsApi.list)

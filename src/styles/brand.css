@@ -3,12 +3,23 @@
   --color-background-dark: #0a0e1a;
   --color-background-darker: #05070a;
 
+  /* Bleu nuit de la maquette de la vitrine. */
+  --color-navy: #1b1e4b;
+  --color-navy-deep: #13153a;
+  --color-navy-line: rgba(212, 175, 95, 0.35);
+
   --color-gold: #a87b16;
   --color-gold-light: #f1d592;
+  /* Or des boutons : texte bleu nuit dessus (contraste AA). */
+  --color-gold-button: #d0a24a;
 
   --color-white: #ffffff;
   --color-text: #0a0e1a;
+  --color-text-soft: #4b4f63;
   --color-text-muted: rgba(255, 255, 255, 0.5);
+  --color-border: #ece7da;
+
+  --font-display: 'Montserrat', sans-serif;
 
   --content-width: 1200px;
 
