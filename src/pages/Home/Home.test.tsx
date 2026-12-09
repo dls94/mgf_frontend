@@ -1,145 +1,196 @@
-import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it, vi } from "vitest";
+import { render, screen, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import Home from "./Home";
+import { getArtists } from '../../services/api/artists'
+import { getUpcomingEvents } from '../../services/api/events'
+import { getPublishedNews } from '../../services/api/news'
+import { getFeaturedRelease, getReleases } from '../../services/api/releases'
+import type { Release } from '../../types/release'
+import Home from './Home'
 
-vi.mock("../../services/api/artists", () => ({
-  getArtists: vi.fn().mockResolvedValue([
-    {
-      id: "artist-1",
-      name: "Echo Urbain",
-      bio: "Artiste indépendant.",
-      spotify_url: "https://open.spotify.com/artist/artist-1",
-      instagram_url: "https://instagram.com/echo-urbain",
-      picture_url: "https://example.com/echo-urbain.jpg",
-    },
-  ]),
-}));
+vi.mock('../../services/api/artists', () => ({ getArtists: vi.fn() }))
+vi.mock('../../services/api/releases', () => ({
+  getReleases: vi.fn(),
+  getFeaturedRelease: vi.fn(),
+}))
+vi.mock('../../services/api/events', () => ({ getUpcomingEvents: vi.fn() }))
+vi.mock('../../services/api/news', () => ({ getPublishedNews: vi.fn() }))
 
-vi.mock("../../services/api/releases", () => ({
-  getReleases: vi.fn().mockResolvedValue([
-    {
-      id: "release-1",
-      title: "Horizons",
-      artist_id: "artist-1",
-      release_type: "ALBUM",
-      release_date: "2026-03-15",
-      cover_url: "https://example.com/horizons.jpg",
-    },
-  ]),
-}));
+const artist = {
+  id: 'artist-1',
+  name: 'Léo Disco',
+  bio: 'Léo Disco est un artiste émergent de la scène électro-funk.',
+  spotify_url: null,
+  instagram_url: null,
+  picture_url: null,
+}
 
-vi.mock("../../services/api/events", () => ({
-  getUpcomingEvents: vi.fn().mockResolvedValue([
-    {
-      id: "event-1",
-      title: "Magnify Live",
-      description: "Une soirée live Magnify Music.",
-      event_type: "CONCERT",
-      event_date: "2026-06-20T20:00:00",
-      artist_id: "artist-1",
-      venue_name: "La Maroquinerie",
-      city: "Paris",
-      ticket_url: "https://example.com/tickets",
-      cover_image_url: "https://example.com/magnify-live.jpg",
-      is_published: true,
-    },
-  ]),
-}));
+function release(index: number, extra: Partial<Release> = {}): Release {
+  return {
+    id: `release-${index}`,
+    title: `Sortie ${index}`,
+    artist_id: 'artist-1',
+    release_type: 'ALBUM',
+    release_date: `2026-0${(index % 9) + 1}-01`,
+    cover_url: null,
+    ...extra,
+  }
+}
+
+const featured = release(0, {
+  title: 'Écho Urbain',
+  cover_url: 'https://example.com/echo.jpg',
+  spotify_url: 'https://open.spotify.com/album/echo',
+})
+
+const event = {
+  id: 'event-1',
+  title: 'Magnify Live',
+  description: 'Soirée live.',
+  event_type: 'CONCERT' as const,
+  event_date: '2027-10-15T20:00:00',
+  artist_id: 'artist-1',
+  venue_name: 'Le Zénith',
+  city: 'Paris',
+  ticket_url: null,
+  cover_image_url: null,
+  is_published: true,
+}
+
+const news = {
+  id: 'news-1',
+  title: 'Nouvelle vidéo lyrics disponible',
+  content: 'Le clip est en ligne.',
+  cover_image_url: null,
+  is_published: true,
+  published_at: '2026-12-01T10:00:00',
+  created_at: '2026-12-01T10:00:00',
+}
+
+beforeEach(() => {
+  vi.mocked(getArtists).mockResolvedValue([artist])
+  vi.mocked(getFeaturedRelease).mockResolvedValue(featured)
+  vi.mocked(getReleases).mockResolvedValue(Array.from({ length: 10 }, (_, i) => release(i + 1)))
+  vi.mocked(getUpcomingEvents).mockResolvedValue([event])
+  vi.mocked(getPublishedNews).mockResolvedValue([news])
+})
 
 function renderHome() {
   return render(
     <MemoryRouter>
       <Home />
     </MemoryRouter>,
-  );
+  )
 }
 
-describe("Home", () => {
-  it("affiche le titre principal de Magnify Music", () => {
-    renderHome();
+function section(name: RegExp) {
+  return screen.getByRole('region', { name })
+}
+
+describe('Home', () => {
+  it('affiche le hero de la maquette', () => {
+    renderHome()
 
     expect(
-      screen.getByRole("heading", {
-        name: /magnify music/i,
-        level: 1,
-      }),
-    ).toBeInTheDocument();
-  });
+      screen.getByRole('heading', { level: 1, name: /vibrez au rythme de nos artistes/i }),
+    ).toBeInTheDocument()
+  })
 
-  it("affiche les sections principales", async () => {
-    renderHome();
+  it('met en avant la sortie à la une avec son artiste', async () => {
+    renderHome()
 
-    expect(
-      await screen.findByRole("heading", { name: /artistes/i }),
-    ).toBeInTheDocument();
+    const block = section(/à la une/i)
+    expect(await within(block).findByRole('heading', { name: 'Écho Urbain' })).toBeInTheDocument()
+    expect(within(block).getByText(/nouvelle sortie/i)).toBeInTheDocument()
+    expect(await within(block).findByText('Léo Disco')).toBeInTheDocument()
+    expect(within(block).getByText(/scène électro-funk/i)).toBeInTheDocument()
+    expect(within(block).getByRole('img', { name: /écho urbain/i })).toBeInTheDocument()
+    expect(within(block).getByRole('link', { name: /écouter/i })).toHaveAttribute(
+      'href',
+      'https://open.spotify.com/album/echo',
+    )
+  })
 
-    expect(
-      await screen.findByRole("heading", { name: /releases/i }),
-    ).toBeInTheDocument();
-
-    expect(
-      await screen.findByRole("heading", { name: /événements/i }),
-    ).toBeInTheDocument();
-  });
-
-  it("charge les données depuis les services API", async () => {
-    const { getArtists } = await import("../../services/api/artists");
-    const { getReleases } = await import("../../services/api/releases");
-    const { getUpcomingEvents } = await import("../../services/api/events");
-
-    renderHome();
-
-    await screen.findByRole("heading", {
-      name: /magnify music/i,
-    });
-
-    expect(getArtists).toHaveBeenCalledTimes(1);
-    expect(getReleases).toHaveBeenCalledTimes(1);
-    expect(getUpcomingEvents).toHaveBeenCalledTimes(1);
-  });
-
-  it("affiche les artistes récupérés", async () => {
-    renderHome();
+  it('indique quand aucune sortie n’est à la une', async () => {
+    vi.mocked(getFeaturedRelease).mockResolvedValue(null)
+    renderHome()
 
     expect(
-      await screen.findByRole("heading", { name: "Echo Urbain" }),
-    ).toBeInTheDocument();
+      await within(section(/à la une/i)).findByText(/aucune sortie à la une/i),
+    ).toBeInTheDocument()
+  })
 
-    expect(screen.getByText("Artiste indépendant.")).toBeInTheDocument();
-  });
+  it('affiche les 8 dernières sorties du catalogue', async () => {
+    renderHome()
 
-  it("affiche le Hero", () => {
-    renderHome();
+    const catalogue = section(/notre catalogue/i)
+    const cards = await within(catalogue).findAllByRole('article')
+    expect(cards).toHaveLength(8)
+    expect(within(catalogue).getByRole('link', { name: /tout le catalogue/i })).toHaveAttribute(
+      'href',
+      '/releases',
+    )
+  })
 
-    expect(
-      screen.getByRole("heading", {
-        name: /magnify music/i,
-        level: 1,
-      }),
-    ).toBeInTheDocument();
-
-    expect(
-      screen.getByRole("link", {
-        name: /découvrir les artistes/i,
-      }),
-    ).toHaveAttribute("href", "/artists");
-  });
-
-  it("affiche les releases récupérés", async () => {
-    renderHome();
+  it('signale une erreur de chargement du catalogue', async () => {
+    vi.mocked(getReleases).mockRejectedValue(new Error('Serveur injoignable.'))
+    renderHome()
 
     expect(
-      await screen.findByRole("heading", { name: "Horizons" }),
-    ).toBeInTheDocument();
-  });
+      await within(section(/notre catalogue/i)).findByRole('alert'),
+    ).toHaveTextContent(/impossible de charger le catalogue/i)
+  })
 
-  it("affiche les événements récupérés", async () => {
-    renderHome();
+  it('indique un catalogue vide', async () => {
+    vi.mocked(getReleases).mockResolvedValue([])
+    renderHome()
 
     expect(
-      await screen.findByRole("heading", { name: "Magnify Live" }),
-    ).toBeInTheDocument();
-  });
-});
+      await within(section(/notre catalogue/i)).findByText(/catalogue arrive bientôt/i),
+    ).toBeInTheDocument()
+  })
+
+  it('liste les prochains concerts avec date et lieu', async () => {
+    renderHome()
+
+    const agenda = section(/concerts & événements/i)
+    expect(await within(agenda).findByText(/le zénith/i)).toBeInTheDocument()
+    expect(within(agenda).getByText('15.10.27')).toBeInTheDocument()
+  })
+
+  it('indique l’absence de concerts à venir', async () => {
+    vi.mocked(getUpcomingEvents).mockResolvedValue([])
+    renderHome()
+
+    expect(
+      await within(section(/concerts & événements/i)).findByText(/aucun concert annoncé/i),
+    ).toBeInTheDocument()
+  })
+
+  it('affiche les actus du label', async () => {
+    renderHome()
+
+    const agenda = section(/concerts & événements/i)
+    expect(within(agenda).getByRole('heading', { name: /actus du label/i })).toBeInTheDocument()
+    expect(await within(agenda).findByText('Nouvelle vidéo lyrics disponible')).toBeInTheDocument()
+  })
+
+  it('indique l’absence d’actualités', async () => {
+    vi.mocked(getPublishedNews).mockResolvedValue([])
+    renderHome()
+
+    expect(
+      await within(section(/concerts & événements/i)).findByText(/pas encore d’actualité/i),
+    ).toBeInTheDocument()
+  })
+
+  it('montre un état de chargement avant les données', () => {
+    vi.mocked(getReleases).mockReturnValue(new Promise(() => {}))
+    renderHome()
+
+    expect(within(section(/notre catalogue/i)).getByRole('status')).toHaveTextContent(
+      /chargement/i,
+    )
+  })
+})

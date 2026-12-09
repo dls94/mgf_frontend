@@ -13,36 +13,35 @@ const release = {
 }
 
 describe('ReleaseCard', () => {
-  it('affiche les informations principales du release', () => {
-    render(<ReleaseCard release={release} />)
+  it('affiche le titre, l’artiste, le format et l’année', () => {
+    render(<ReleaseCard release={release} artistName="Léo Disco" />)
 
-    expect(
-      screen.getByRole('heading', { name: 'Horizons' }),
-    ).toBeInTheDocument()
-
-    expect(screen.getByText('ALBUM')).toBeInTheDocument()
-    expect(screen.getByText('15/03/2026')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Horizons' })).toBeInTheDocument()
+    expect(screen.getByText('Léo Disco')).toBeInTheDocument()
+    expect(screen.getByText('Album · 2026')).toBeInTheDocument()
   })
 
   it('affiche la cover quand elle existe', () => {
     render(<ReleaseCard release={release} />)
 
-    expect(screen.getByRole('img', { name: 'Horizons' })).toHaveAttribute(
-      'src',
-      release.cover_url,
-    )
+    expect(screen.getByRole('img', { name: /horizons/i })).toHaveAttribute('src', release.cover_url)
   })
 
-  it('n’affiche pas d’image quand aucune cover n’existe', () => {
-    render(
-      <ReleaseCard
-        release={{
-          ...release,
-          cover_url: null,
-        }}
-      />,
-    )
+  it('affiche un visuel de remplacement sans cover', () => {
+    render(<ReleaseCard release={{ ...release, cover_url: null }} />)
 
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
+    expect(document.querySelector('.release-card__placeholder')).toBeInTheDocument()
+  })
+
+  it('propose d’écouter la sortie quand un lien Spotify existe', () => {
+    render(
+      <ReleaseCard release={{ ...release, spotify_url: 'https://open.spotify.com/album/x' }} />,
+    )
+
+    expect(screen.getByRole('link', { name: /écouter horizons/i })).toHaveAttribute(
+      'href',
+      'https://open.spotify.com/album/x',
+    )
   })
 })
