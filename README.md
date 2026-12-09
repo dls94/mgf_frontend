@@ -1,32 +1,35 @@
-# React + TypeScript + Vite
+# Magnify Music — frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Vitrine publique et back-office du label (React 19, Vite, TypeScript, react-router).
 
-Currently, two official plugins are available:
+## Démarrer
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev        # http://localhost:5173
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+L'API (`mgf_api`) doit tourner sur `http://localhost:8000` (voir `.env.development`,
+variable `VITE_API_BASE_URL`).
+
+## Back-office
+
+- Adresse : `/admin` (redirige vers `/admin/login` si vous n'êtes pas connecté).
+- Réservé aux comptes `ADMIN`. Un compte `ARTIST` voit « Accès réservé » en attendant
+  l'espace artiste.
+- Premier administrateur : depuis `mgf_api/mgf_api`, `PYTHONPATH=src:. uv run python -m scripts.create_admin`.
+- La session (jeton JWT) est gardée dans le navigateur jusqu'à son expiration ; si l'API
+  refuse le jeton, on revient à la page de connexion.
+
+Contenu géré : artistes, sorties (morceaux, publication, sortie à la une), événements
+(publication), actualités (publication), messages du formulaire de contact, utilisateurs
+et rôles. Les sorties, événements et actualités sont créés en brouillon : seuls les
+contenus publiés apparaissent sur la vitrine.
+
+## Vérifications
+
+```bash
+npm test           # vitest
+npm run lint       # oxlint
+npm run build      # tsc + vite build
+```
