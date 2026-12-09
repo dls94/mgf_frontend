@@ -44,12 +44,14 @@ describe('Footer', () => {
     renderFooter([
       { network: 'instagram', url: 'https://instagram.com/magnify' },
       { network: 'youtube', url: 'https://youtube.com/@magnify' },
+      { network: 'linkedin', url: 'https://www.linkedin.com/company/magnify-music/' },
     ])
 
     const instagram = screen.getByRole('link', { name: /instagram/i })
     expect(instagram).toHaveAttribute('href', 'https://instagram.com/magnify')
     expect(instagram).toHaveAttribute('target', '_blank')
     expect(screen.getByRole('link', { name: /youtube/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /linkedin/i })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /facebook/i })).not.toBeInTheDocument()
   })
 

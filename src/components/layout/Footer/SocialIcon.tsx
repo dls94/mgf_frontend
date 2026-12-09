@@ -25,6 +25,12 @@ function SocialIcon({ network }: { network: SocialNetwork }) {
           <path d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 12 2Z" />
         </svg>
       )
+    case 'linkedin':
+      return (
+        <svg {...common} fill="currentColor">
+          <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.3 18H5.7V9.7h2.6V18ZM7 8.6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM18.3 18h-2.6v-4c0-1 0-2.2-1.4-2.2s-1.6 1-1.6 2.1V18h-2.6V9.7h2.5v1.1h.1a2.7 2.7 0 0 1 2.4-1.3c2.6 0 3.1 1.7 3.1 3.9V18Z" />
+        </svg>
+      )
     case 'youtube':
       return (
         <svg {...common} fill="currentColor">

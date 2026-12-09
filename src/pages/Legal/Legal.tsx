@@ -14,6 +14,8 @@ function Legal() {
           Le site magnifymusic.fr est édité par Magnify Music, label de musique indépendant.
           Pour toute demande, utilisez notre <Link to="/contact">formulaire de contact</Link>.
         </p>
+        <p>SIRET : 910 766 955 00017</p>
+        <p>Directeur de la publication : David Nelson Domingos</p>
 
         <h2>Hébergement</h2>
         <p>OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.</p>
