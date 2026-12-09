@@ -24,8 +24,9 @@ describe('Header', () => {
 
     expect(screen.getByRole('link', { name: /accueil/i })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /artistes/i })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /releases/i })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /événements/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /sorties/i })).toHaveAttribute('href', '/releases')
+    expect(screen.getByRole('link', { name: /concerts/i })).toHaveAttribute('href', '/events')
+    expect(screen.getByRole('link', { name: /contact/i })).toHaveAttribute('href', '/contact')
   })
 
   it('marque la page courante comme active', () => {

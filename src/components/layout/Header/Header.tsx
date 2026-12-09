@@ -3,12 +3,32 @@ import { NavLink } from 'react-router-dom'
 
 import logo from '../../../assets/logo.png'
 
+const LINKS = [
+  { to: '/', label: 'Accueil', end: true },
+  { to: '/artists', label: 'Artistes' },
+  { to: '/releases', label: 'Sorties' },
+  { to: '/events', label: 'Concerts' },
+]
+
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const closeMenu = () => {
     setIsMenuOpen(false)
   }
+
+  const links = (
+    <>
+      {LINKS.map(({ to, label, end }) => (
+        <NavLink key={to} to={to} end={end} onClick={closeMenu}>
+          {label}
+        </NavLink>
+      ))}
+      <NavLink className="site-header__contact" to="/contact" onClick={closeMenu}>
+        Contact
+      </NavLink>
+    </>
+  )
 
   return (
     <header className="site-header">
@@ -20,48 +40,20 @@ function Header() {
         <button
           className="site-header__menu-button"
           type="button"
-          aria-label="Ouvrir le menu"
+          aria-label={isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
           aria-expanded={isMenuOpen}
           onClick={() => setIsMenuOpen((open) => !open)}
         >
-          Menu
+          <span aria-hidden="true" />
         </button>
 
-        <nav
-          className="site-header__nav"
-          aria-label="Navigation principale"
-        >
-          <NavLink to="/" onClick={closeMenu}>
-            Accueil
-          </NavLink>
-          <NavLink to="/artists" onClick={closeMenu}>
-            Artistes
-          </NavLink>
-          <NavLink to="/releases" onClick={closeMenu}>
-            Releases
-          </NavLink>
-          <NavLink to="/events" onClick={closeMenu}>
-            Événements
-          </NavLink>
+        <nav className="site-header__nav" aria-label="Navigation principale">
+          {links}
         </nav>
 
         {isMenuOpen && (
-          <nav
-            className="site-header__mobile-nav"
-            aria-label="Navigation mobile"
-          >
-            <NavLink to="/" onClick={closeMenu}>
-              Accueil
-            </NavLink>
-            <NavLink to="/artists" onClick={closeMenu}>
-              Artistes
-            </NavLink>
-            <NavLink to="/releases" onClick={closeMenu}>
-              Releases
-            </NavLink>
-            <NavLink to="/events" onClick={closeMenu}>
-              Événements
-            </NavLink>
+          <nav className="site-header__mobile-nav" aria-label="Navigation mobile">
+            {links}
           </nav>
         )}
       </div>
