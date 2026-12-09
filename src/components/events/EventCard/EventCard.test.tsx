@@ -25,9 +25,9 @@ describe('EventCard', () => {
       screen.getByRole('heading', { name: 'Magnify Live' }),
     ).toBeInTheDocument()
 
-    expect(screen.getByText('CONCERT')).toBeInTheDocument()
-    expect(screen.getByText('La Maroquinerie')).toBeInTheDocument()
-    expect(screen.getByText('Paris')).toBeInTheDocument()
+    expect(screen.getByText('Concert')).toBeInTheDocument()
+    expect(screen.getByText('La Maroquinerie, Paris')).toBeInTheDocument()
+    expect(screen.getByText('20 juin 2026 · 20h00')).toBeInTheDocument()
   })
 
   it('affiche la description quand elle existe', () => {

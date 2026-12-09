@@ -31,3 +31,10 @@ export function truncate(text: string, max: number): string {
 export function newestFirst<T extends { release_date: string }>(items: T[]): T[] {
   return [...items].sort((a, b) => b.release_date.localeCompare(a.release_date))
 }
+
+/** « 2026-06-20T20:00:00 » → « 20 juin 2026 · 20h00 » (heure locale de l'événement). */
+export function formatEventDateTime(isoDate: string): string {
+  const time = isoDate.slice(11, 16)
+  const date = formatLongDate(isoDate)
+  return time ? `${date} · ${time.replace(':', 'h')}` : date
+}

@@ -1,26 +1,35 @@
-import { useEffect, useState } from 'react'
-
 import ArtistCard from '../../components/artists/ArtistCard/ArtistCard'
+import PageHeader from '../../components/layout/PageHeader/PageHeader'
+import LoadState from '../../components/ui/LoadState'
+import { useAsync } from '../../hooks/useAsync'
 import { getArtists } from '../../services/api/artists'
-import type { Artist } from '../../types/artist'
+import '../pages.css'
 
 function Artists() {
-  const [artists, setArtists] = useState<Artist[]>([])
-
-  useEffect(() => {
-    void getArtists().then(setArtists)
-  }, [])
+  const artists = useAsync(getArtists)
+  const list = artists.data ?? []
 
   return (
-    <main>
-      <h1>Artistes</h1>
+    <>
+      <PageHeader title="Artistes">Les voix et les projets qui font vivre Magnify Music.</PageHeader>
 
-      <section aria-label="Catalogue des artistes">
-        {artists.map((artist) => (
-          <ArtistCard key={artist.id} artist={artist} />
-        ))}
+      <section className="page-content" aria-label="Catalogue des artistes">
+        <LoadState
+          loading={artists.loading}
+          error={artists.error}
+          isEmpty={list.length === 0}
+          emptyMessage="Aucun artiste n’est encore présenté. Revenez bientôt !"
+          errorMessage="Impossible de charger les artistes pour le moment."
+          onRetry={artists.reload}
+        >
+          <div className="page-grid">
+            {list.map((artist) => (
+              <ArtistCard key={artist.id} artist={artist} />
+            ))}
+          </div>
+        </LoadState>
       </section>
-    </main>
+    </>
   )
 }
 

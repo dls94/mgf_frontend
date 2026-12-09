@@ -1,26 +1,35 @@
-import { useEffect, useState } from 'react'
-
 import EventCard from '../../components/events/EventCard/EventCard'
+import PageHeader from '../../components/layout/PageHeader/PageHeader'
+import LoadState from '../../components/ui/LoadState'
+import { useAsync } from '../../hooks/useAsync'
 import { getUpcomingEvents } from '../../services/api/events'
-import type { Event } from '../../types/event'
+import '../pages.css'
 
 function Events() {
-  const [events, setEvents] = useState<Event[]>([])
-
-  useEffect(() => {
-    void getUpcomingEvents().then(setEvents)
-  }, [])
+  const events = useAsync(getUpcomingEvents)
+  const list = events.data ?? []
 
   return (
-    <main>
-      <h1>Événements</h1>
+    <>
+      <PageHeader title="Concerts & Événements">Retrouvez nos artistes sur scène.</PageHeader>
 
-      <section aria-label="Agenda des événements">
-        {events.map((event) => (
-          <EventCard key={event.id} event={event} />
-        ))}
+      <section className="page-content page-content--narrow" aria-label="Agenda des événements">
+        <LoadState
+          loading={events.loading}
+          error={events.error}
+          isEmpty={list.length === 0}
+          emptyMessage="Aucun concert annoncé pour le moment. Restez à l’écoute !"
+          errorMessage="Impossible de charger les concerts pour le moment."
+          onRetry={events.reload}
+        >
+          <div>
+            {list.map((event) => (
+              <EventCard key={event.id} event={event} />
+            ))}
+          </div>
+        </LoadState>
       </section>
-    </main>
+    </>
   )
 }
 

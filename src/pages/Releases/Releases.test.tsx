@@ -1,47 +1,65 @@
 import { render, screen } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { getArtists } from '../../services/api/artists'
+import { getReleases } from '../../services/api/releases'
 import Releases from './Releases'
 
-vi.mock('../../services/api/releases', () => ({
-  getReleases: vi.fn().mockResolvedValue([
-    {
-      id: 'release-1',
-      title: 'Horizons',
-      artist_id: 'artist-1',
-      release_type: 'ALBUM',
-      release_date: '2026-03-15',
-      cover_url: 'https://example.com/horizons.jpg',
-    },
-    {
-      id: 'release-2',
-      title: 'Nuit Blanche',
-      artist_id: 'artist-2',
-      release_type: 'SINGLE',
-      release_date: '2026-04-01',
-      cover_url: null,
-    },
-  ]),
-}))
+vi.mock('../../services/api/artists', () => ({ getArtists: vi.fn() }))
+vi.mock('../../services/api/releases', () => ({ getReleases: vi.fn() }))
+
+const releases = [
+  {
+    id: 'release-1',
+    title: 'Horizons',
+    artist_id: 'artist-1',
+    release_type: 'ALBUM' as const,
+    release_date: '2026-03-15',
+    cover_url: 'https://example.com/horizons.jpg',
+  },
+  {
+    id: 'release-2',
+    title: 'Nuit Blanche',
+    artist_id: 'artist-2',
+    release_type: 'SINGLE' as const,
+    release_date: '2026-04-01',
+    cover_url: null,
+  },
+]
+
+beforeEach(() => {
+  vi.mocked(getReleases).mockResolvedValue(releases)
+  vi.mocked(getArtists).mockResolvedValue([
+    { id: 'artist-1', name: 'Léo Disco', bio: null, spotify_url: null, instagram_url: null, picture_url: null },
+  ])
+})
 
 describe('Releases', () => {
   it('affiche le titre de la page', () => {
     render(<Releases />)
 
-    expect(
-      screen.getByRole('heading', { name: /releases/i, level: 1 }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /sorties/i, level: 1 })).toBeInTheDocument()
   })
 
-  it('affiche les releases récupérés depuis l’API', async () => {
+  it('affiche les sorties, de la plus récente à la plus ancienne', async () => {
     render(<Releases />)
 
-    expect(
-      await screen.findByRole('heading', { name: 'Horizons' }),
-    ).toBeInTheDocument()
+    const titles = await screen.findAllByRole('heading', { level: 3 })
+    expect(titles.map((title) => title.textContent)).toEqual(['Nuit Blanche', 'Horizons'])
+    expect(await screen.findByText('Léo Disco')).toBeInTheDocument()
+  })
 
-    expect(
-      await screen.findByRole('heading', { name: 'Nuit Blanche' }),
-    ).toBeInTheDocument()
+  it('indique un catalogue vide', async () => {
+    vi.mocked(getReleases).mockResolvedValue([])
+    render(<Releases />)
+
+    expect(await screen.findByText(/catalogue arrive bientôt/i)).toBeInTheDocument()
+  })
+
+  it('signale une erreur de chargement', async () => {
+    vi.mocked(getReleases).mockRejectedValue(new Error('down'))
+    render(<Releases />)
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/impossible de charger le catalogue/i)
   })
 })
