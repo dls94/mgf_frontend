@@ -1,0 +1,19 @@
+.legal h2 {
+  margin: var(--space-lg) 0 var(--space-xs);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.legal h2:first-child {
+  margin-top: 0;
+}
+
+.legal p {
+  margin: 0;
+  color: var(--color-text-soft);
+  line-height: 1.7;
+}
+
+.legal a {
+  color: var(--color-gold);
+}

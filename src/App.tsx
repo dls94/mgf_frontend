@@ -18,21 +18,26 @@ import UserListPage from './admin/pages/users/UserListPage'
 import './admin/admin.css'
 import { AuthProvider } from './auth/AuthContext'
 import RequireRole from './auth/RequireRole'
+import Footer from './components/layout/Footer/Footer'
 import Header from './components/layout/Header/Header'
 import './components/layout/Header/Header.css'
 import Artists from './pages/Artists/Artists'
+import Contact from './pages/Contact/Contact'
 import Events from './pages/Events/Events'
 import Home from './pages/Home/Home'
+import Legal from './pages/Legal/Legal'
+import NotFound from './pages/NotFound/NotFound'
 import Releases from './pages/Releases/Releases'
 
 function PublicLayout() {
   return (
-    <>
+    <div className="site">
       <Header />
-      <main>
+      <main className="site__main">
         <Outlet />
       </main>
-    </>
+      <Footer />
+    </div>
   )
 }
 
@@ -46,6 +51,9 @@ function App() {
             <Route path="/artists" element={<Artists />} />
             <Route path="/releases" element={<Releases />} />
             <Route path="/events" element={<Events />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/mentions-legales" element={<Legal />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
 
           <Route path="/admin/login" element={<LoginPage />} />
