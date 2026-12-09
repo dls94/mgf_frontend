@@ -1,0 +1,36 @@
+import { render } from '@testing-library/react'
+import type { ReactElement } from 'react'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
+
+import { AuthProvider } from '../auth/AuthContext'
+import { saveSession } from '../auth/session'
+import type { UserRole } from '../types/auth'
+
+export function validToken(): string {
+  return `h.${btoa(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 }))}.s`
+}
+
+export function signIn(role: UserRole = 'ADMIN', id = 'admin-1') {
+  const user = { id, email: `${role.toLowerCase()}@magnify.music`, role }
+  saveSession({ token: validToken(), user })
+  return user
+}
+
+/** Rend un élément sur une route, avec l'authentification et le routeur. */
+export function renderAt(
+  element: ReactElement,
+  { path = '/', url = path, extraRoutes = [] as { path: string; text: string }[] } = {},
+) {
+  return render(
+    <AuthProvider>
+      <MemoryRouter initialEntries={[url]}>
+        <Routes>
+          <Route path={path} element={element} />
+          {extraRoutes.map((route) => (
+            <Route key={route.path} path={route.path} element={<p>{route.text}</p>} />
+          ))}
+        </Routes>
+      </MemoryRouter>
+    </AuthProvider>,
+  )
+}
