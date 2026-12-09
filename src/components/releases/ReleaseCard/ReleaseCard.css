@@ -34,7 +34,7 @@
   padding: 1rem;
   text-align: center;
   background:
-    linear-gradient(135deg, transparent 0 46%, rgba(208, 162, 74, 0.5) 46% 48%, transparent 48%),
+    linear-gradient(135deg, transparent 0 78%, rgba(208, 162, 74, 0.45) 78% 79.5%, transparent 79.5%),
     radial-gradient(circle at 30% 30%, rgba(80, 95, 200, 0.35), transparent 60%),
     var(--color-navy);
 }

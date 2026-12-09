@@ -12,6 +12,22 @@ npm run dev        # http://localhost:5173
 L'API (`mgf_api`) doit tourner sur `http://localhost:8000` (voir `.env.development`,
 variable `VITE_API_BASE_URL`).
 
+## Vitrine
+
+Pages : accueil (`/`), artistes, sorties, concerts, contact (`/contact`, relié à
+`POST /contact` avec un pot de miel anti-spam), mentions légales (`/mentions-legales`).
+
+Réseaux sociaux du pied de page : chaque icône n'apparaît que si sa variable est
+renseignée (dans `.env.production` ou `.env.local`) :
+
+```bash
+VITE_SOCIAL_SPOTIFY_URL=https://open.spotify.com/...
+VITE_SOCIAL_INSTAGRAM_URL=https://instagram.com/...
+VITE_SOCIAL_FACEBOOK_URL=https://facebook.com/...
+VITE_SOCIAL_YOUTUBE_URL=https://youtube.com/@...
+VITE_SOCIAL_TIKTOK_URL=https://tiktok.com/@...
+```
+
 ## Back-office
 
 - Adresse : `/admin` (redirige vers `/admin/login` si vous n'êtes pas connecté).
