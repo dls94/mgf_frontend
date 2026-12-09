@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom'
 import { artistsApi } from '../../../services/api/admin'
 import ConfirmButton from '../../components/ConfirmButton'
 import { ErrorBanner, Loading } from '../../components/Feedback'
-import { errorMessage } from '../../errors'
-import { useAsync } from '../../useAsync'
+import { errorMessage } from '../../../utils/errors'
+import { useAsync } from '../../../hooks/useAsync'
 
 function ArtistListPage() {
   const { data: artists, error, loading, setData } = useAsync(artistsApi.list)

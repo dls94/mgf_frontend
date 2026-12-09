@@ -6,7 +6,7 @@ import { artistsApi } from '../../../services/api/admin'
 import type { ArtistPayload } from '../../../services/api/admin'
 import Field from '../../components/Field'
 import { ErrorBanner, Loading } from '../../components/Feedback'
-import { errorMessage } from '../../errors'
+import { errorMessage } from '../../../utils/errors'
 import { emptyToNull, hasErrors, isUrl } from '../../validation'
 import type { FormErrors } from '../../validation'
 

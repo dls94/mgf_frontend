@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { messagesApi } from '../../../services/api/admin'
 import { ErrorBanner, Loading } from '../../components/Feedback'
 import { formatDateTime } from '../../format'
-import { useAsync } from '../../useAsync'
+import { useAsync } from '../../../hooks/useAsync'
 
 function MessageListPage() {
   const { data, error, loading } = useAsync(messagesApi.list)

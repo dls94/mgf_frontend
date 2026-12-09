@@ -6,9 +6,9 @@ import type { Event } from '../../../types/event'
 import ConfirmButton from '../../components/ConfirmButton'
 import { ErrorBanner, Loading } from '../../components/Feedback'
 import StatusBadge from '../../components/StatusBadge'
-import { errorMessage } from '../../errors'
+import { errorMessage } from '../../../utils/errors'
 import { EVENT_TYPE_LABELS, formatDateTime } from '../../format'
-import { useAsync } from '../../useAsync'
+import { useAsync } from '../../../hooks/useAsync'
 
 function place(event: Event): string {
   return [event.venue_name, event.city].filter(Boolean).join(', ') || '—'

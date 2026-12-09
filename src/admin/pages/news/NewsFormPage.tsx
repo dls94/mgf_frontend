@@ -5,7 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { newsApi } from '../../../services/api/admin'
 import Field from '../../components/Field'
 import { ErrorBanner, Loading } from '../../components/Feedback'
-import { errorMessage } from '../../errors'
+import { errorMessage } from '../../../utils/errors'
 import { emptyToNull, hasErrors, isUrl } from '../../validation'
 import type { FormErrors } from '../../validation'
 
