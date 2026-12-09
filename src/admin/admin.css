@@ -207,10 +207,12 @@
 }
 
 .admin-table__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.4rem;
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.admin-table__actions > * + * {
+  margin-left: 0.4rem;
 }
 
 .admin-table__unread td:first-child {
