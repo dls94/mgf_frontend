@@ -14,6 +14,10 @@
   line-height: 1.7;
 }
 
+.legal p + p {
+  margin-top: var(--space-xs);
+}
+
 .legal a {
   color: var(--color-gold);
 }

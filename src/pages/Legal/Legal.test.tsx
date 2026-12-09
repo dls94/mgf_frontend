@@ -17,4 +17,17 @@ describe('Legal', () => {
     expect(screen.getByRole('heading', { name: /hébergement/i })).toBeInTheDocument()
     expect(screen.getByText(/OVH/)).toBeInTheDocument()
   })
+
+  it('indique le SIRET et le directeur de la publication', () => {
+    render(
+      <MemoryRouter>
+        <Legal />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByText(/SIRET : 910 766 955 00017/)).toBeInTheDocument()
+    expect(
+      screen.getByText(/directeur de la publication : David Nelson Domingos/i),
+    ).toBeInTheDocument()
+  })
 })
