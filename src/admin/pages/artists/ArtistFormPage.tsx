@@ -16,9 +16,10 @@ interface ArtistForm {
   spotify_url: string
   instagram_url: string
   picture_url: string
+  is_former: boolean
 }
 
-const EMPTY: ArtistForm = { name: '', bio: '', spotify_url: '', instagram_url: '', picture_url: '' }
+const EMPTY: ArtistForm = { name: '', bio: '', spotify_url: '', instagram_url: '', picture_url: '', is_former: false }
 
 const URL_FIELDS = ['spotify_url', 'instagram_url', 'picture_url'] as const
 
@@ -45,6 +46,7 @@ function toPayload(form: ArtistForm): ArtistPayload {
     spotify_url: emptyToNull(form.spotify_url),
     instagram_url: emptyToNull(form.instagram_url),
     picture_url: emptyToNull(form.picture_url),
+    is_former: form.is_former,
   }
 }
 
@@ -68,13 +70,14 @@ function ArtistFormPage() {
           spotify_url: artist.spotify_url ?? '',
           instagram_url: artist.instagram_url ?? '',
           picture_url: artist.picture_url ?? '',
+          is_former: artist.is_former ?? false,
         }),
       )
       .catch((err: unknown) => setApiError(errorMessage(err)))
       .finally(() => setLoading(false))
   }, [id])
 
-  const bind = (field: keyof ArtistForm) => ({
+  const bind = (field: Exclude<keyof ArtistForm, 'is_former'>) => ({
     value: form[field],
     onChange: (e: { target: { value: string } }) => setForm({ ...form, [field]: e.target.value }),
   })
@@ -128,6 +131,14 @@ function ArtistFormPage() {
           <Field label="Instagram" error={errors.instagram_url}>
             <input type="url" {...bind('instagram_url')} />
           </Field>
+          <label className="admin-checkbox">
+            <input
+              type="checkbox"
+              checked={form.is_former}
+              onChange={(e) => setForm({ ...form, is_former: e.target.checked })}
+            />
+            Ancien artiste (masqué de la page Artistes, ses sorties restent au catalogue)
+          </label>
 
           <div className="admin-form__actions">
             <button type="submit" className="admin-button admin-button--primary" disabled={saving}>

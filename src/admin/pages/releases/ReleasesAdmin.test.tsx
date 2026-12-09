@@ -44,7 +44,7 @@ const published: Release = { ...draft, id: 'r2', title: 'Nuits Magnify', is_publ
 beforeEach(() => {
   vi.resetAllMocks()
   vi.mocked(artistsApi.list).mockResolvedValue([
-    { id: 'a1', name: 'Echo', bio: null, spotify_url: null, instagram_url: null, picture_url: null },
+    { id: 'a1', name: 'Echo', bio: null, spotify_url: null, instagram_url: null, picture_url: null, is_former: false },
   ])
 })
 

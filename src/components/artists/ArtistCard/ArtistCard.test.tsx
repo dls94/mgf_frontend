@@ -10,6 +10,7 @@ const artist = {
   spotify_url: 'https://open.spotify.com/artist/artist-1',
   instagram_url: 'https://instagram.com/echo-urbain',
   picture_url: 'https://example.com/echo-urbain.jpg',
+  is_former: false,
 }
 
 describe('ArtistCard', () => {
