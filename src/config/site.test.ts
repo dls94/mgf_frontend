@@ -8,6 +8,7 @@ describe('socialLinks', () => {
       { network: 'instagram', url: 'https://www.instagram.com/magnifymusic_/' },
       { network: 'facebook', url: 'https://www.facebook.com/share/1ADVJWZ6wN/' },
       { network: 'linkedin', url: 'https://www.linkedin.com/company/magnify-music/' },
+      { network: 'youtube', url: 'https://www.youtube.com/@magnifymusic_' },
     ])
   })
 })
