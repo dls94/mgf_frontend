@@ -30,7 +30,7 @@ export const socialLinks: SocialLink[] = (
       'linkedin',
       env.VITE_SOCIAL_LINKEDIN_URL ?? 'https://www.linkedin.com/company/magnify-music/',
     ],
-    ['youtube', env.VITE_SOCIAL_YOUTUBE_URL],
+    ['youtube', env.VITE_SOCIAL_YOUTUBE_URL ?? 'https://www.youtube.com/@magnifymusic_'],
     ['tiktok', env.VITE_SOCIAL_TIKTOK_URL],
   ] as [SocialNetwork, string | undefined][]
 )

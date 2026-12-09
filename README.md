@@ -17,7 +17,7 @@ variable `VITE_API_BASE_URL`).
 Pages : accueil (`/`), artistes, sorties, concerts, contact (`/contact`, relié à
 `POST /contact` avec un pot de miel anti-spam), mentions légales (`/mentions-legales`).
 
-Réseaux sociaux du pied de page : Instagram, Facebook et LinkedIn du label sont
+Réseaux sociaux du pied de page : Instagram, Facebook, LinkedIn et YouTube du label sont
 renseignés dans `src/config/site.ts`. Une variable d'environnement (dans
 `.env.production` ou `.env.local`) remplace un lien ou ajoute un réseau ; un réseau
 sans adresse n'est pas affiché :
