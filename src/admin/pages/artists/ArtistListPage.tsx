@@ -51,6 +51,7 @@ function ArtistListPage() {
               <tr key={artist.id}>
                 <td>
                   <Link to={`/admin/artists/${artist.id}`}>{artist.name}</Link>
+                  {artist.is_former && <span className="admin-badge admin-badge--former">Ancien artiste</span>}
                 </td>
                 <td className="admin-muted">
                   {[artist.spotify_url && 'Spotify', artist.instagram_url && 'Instagram']

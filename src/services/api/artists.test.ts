@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { getArtists } from './artists'
+import { getArtists, getCurrentArtists } from './artists'
 
 describe('getArtists', () => {
   it('récupère la liste des artistes', async () => {
@@ -11,6 +11,7 @@ describe('getArtists', () => {
         spotify_url: null,
         instagram_url: null,
         picture_url: null,
+        is_former: false,
       },
     ]
 
@@ -29,6 +30,22 @@ describe('getArtists', () => {
       expect.objectContaining({
         method: 'GET',
       }),
+    )
+  })
+})
+
+describe('getCurrentArtists', () => {
+  it('ne demande que les artistes actuels du label', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({ ok: true, json: vi.fn().mockResolvedValue([]) }),
+    )
+
+    await getCurrentArtists()
+
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringContaining('/artists?current_only=true'),
+      expect.objectContaining({ method: 'GET' }),
     )
   })
 })

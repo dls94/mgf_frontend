@@ -24,6 +24,7 @@ const artist = {
   spotify_url: null,
   instagram_url: null,
   picture_url: null,
+  is_former: false,
 }
 
 function release(index: number, extra: Partial<Release> = {}): Release {

@@ -2,11 +2,11 @@ import ArtistCard from '../../components/artists/ArtistCard/ArtistCard'
 import PageHeader from '../../components/layout/PageHeader/PageHeader'
 import LoadState from '../../components/ui/LoadState'
 import { useAsync } from '../../hooks/useAsync'
-import { getArtists } from '../../services/api/artists'
+import { getCurrentArtists } from '../../services/api/artists'
 import '../pages.css'
 
 function Artists() {
-  const artists = useAsync(getArtists)
+  const artists = useAsync(getCurrentArtists)
   const list = artists.data ?? []
 
   return (

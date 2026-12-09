@@ -30,7 +30,7 @@ const releases = [
 beforeEach(() => {
   vi.mocked(getReleases).mockResolvedValue(releases)
   vi.mocked(getArtists).mockResolvedValue([
-    { id: 'artist-1', name: 'Léo Disco', bio: null, spotify_url: null, instagram_url: null, picture_url: null },
+    { id: 'artist-1', name: 'Léo Disco', bio: null, spotify_url: null, instagram_url: null, picture_url: null, is_former: false },
   ])
 })
 

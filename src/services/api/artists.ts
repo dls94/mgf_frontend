@@ -4,3 +4,8 @@ import { apiGet } from './client'
 export function getArtists(): Promise<Artist[]> {
   return apiGet<Artist[]>('/artists')
 }
+
+/** Artistes actuels du label (sans les anciens artistes), pour la page Artistes. */
+export function getCurrentArtists(): Promise<Artist[]> {
+  return apiGet<Artist[]>('/artists?current_only=true')
+}

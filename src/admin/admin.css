@@ -253,6 +253,12 @@
   background: var(--color-gold-light);
 }
 
+.admin-badge--former {
+  margin-left: 0.5rem;
+  color: #6b7080;
+  background: #eceef2;
+}
+
 /* Formulaires */
 
 .admin-form {

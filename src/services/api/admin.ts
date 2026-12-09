@@ -16,6 +16,7 @@ export interface ArtistPayload {
   spotify_url: string | null
   instagram_url: string | null
   picture_url: string | null
+  is_former: boolean
 }
 
 export const artistsApi = {
