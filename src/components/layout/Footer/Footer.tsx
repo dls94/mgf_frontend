@@ -9,6 +9,7 @@ const NETWORK_LABELS: Record<SocialNetwork, string> = {
   spotify: 'Spotify',
   instagram: 'Instagram',
   facebook: 'Facebook',
+  linkedin: 'LinkedIn',
   youtube: 'YouTube',
   tiktok: 'TikTok',
 }
