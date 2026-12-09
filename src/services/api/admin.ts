@@ -1,0 +1,145 @@
+// Appels du back-office. Toutes ces routes exigent un administrateur connecté.
+import type { Artist } from '../../types/artist'
+import type { UserRole } from '../../types/auth'
+import type { ContactMessage } from '../../types/contact'
+import type { Event, EventType } from '../../types/event'
+import type { News } from '../../types/news'
+import type { Release, ReleaseType } from '../../types/release'
+import type { User } from '../../types/user'
+import { apiRequest } from './client'
+
+// --- Artistes -----------------------------------------------------------------
+
+export interface ArtistPayload {
+  name: string
+  bio: string | null
+  spotify_url: string | null
+  instagram_url: string | null
+  picture_url: string | null
+}
+
+export const artistsApi = {
+  list: () => apiRequest<Artist[]>('/artists'),
+  get: (id: string) => apiRequest<Artist>(`/artists/${id}`),
+  create: (data: ArtistPayload) => apiRequest<Artist>('/artists', { method: 'POST', body: data }),
+  update: (id: string, data: Partial<ArtistPayload>) =>
+    apiRequest<Artist>(`/artists/${id}`, { method: 'PATCH', body: data }),
+  remove: (id: string) => apiRequest(`/artists/${id}`, { method: 'DELETE' }),
+}
+
+// --- Sorties ------------------------------------------------------------------
+
+export interface ReleasePayload {
+  title: string
+  artist_id: string | null
+  release_type: ReleaseType
+  release_date: string
+  cover_url?: string | null
+  upc?: string | null
+  spotify_url?: string | null
+}
+
+export interface TrackPayload {
+  title: string
+  duration_seconds: number
+  isrc: string | null
+}
+
+export const releasesApi = {
+  list: () => apiRequest<Release[]>('/admin/releases'),
+  get: (id: string) => apiRequest<Release>(`/admin/releases/${id}`),
+  create: (data: ReleasePayload) =>
+    apiRequest<Release>('/releases', { method: 'POST', body: data }),
+  update: (id: string, data: Partial<ReleasePayload>) =>
+    apiRequest<Release>(`/releases/${id}`, { method: 'PATCH', body: data }),
+  remove: (id: string) => apiRequest(`/releases/${id}`, { method: 'DELETE' }),
+  replaceTracks: (id: string, tracks: TrackPayload[]) =>
+    apiRequest<Release>(`/admin/releases/${id}/tracks`, { method: 'PUT', body: tracks }),
+  publish: (id: string) => apiRequest<Release>(`/admin/releases/${id}/publish`, { method: 'POST' }),
+  unpublish: (id: string) =>
+    apiRequest<Release>(`/admin/releases/${id}/unpublish`, { method: 'POST' }),
+  getFeatured: () => apiRequest<Release | null>('/releases/featured'),
+  feature: (id: string) => apiRequest<Release>(`/releases/${id}/featured`, { method: 'PUT' }),
+  unfeature: (id: string) =>
+    apiRequest<Release>(`/releases/${id}/featured`, { method: 'DELETE' }),
+}
+
+// --- Événements ---------------------------------------------------------------
+
+export interface EventPayload {
+  title: string
+  description: string
+  event_type: EventType
+  event_date: string
+  artist_id: string | null
+  venue_name: string | null
+  city: string | null
+  ticket_url: string | null
+  cover_image_url: string | null
+}
+
+export const eventsApi = {
+  list: () => apiRequest<Event[]>('/admin/events'),
+  get: (id: string) => apiRequest<Event>(`/admin/events/${id}`),
+  create: (data: EventPayload) => apiRequest<Event>('/events', { method: 'POST', body: data }),
+  update: (id: string, data: Partial<EventPayload>) =>
+    apiRequest<Event>(`/events/${id}`, { method: 'PATCH', body: data }),
+  remove: (id: string) => apiRequest(`/events/${id}`, { method: 'DELETE' }),
+  publish: (id: string) => apiRequest<Event>(`/admin/events/${id}/publish`, { method: 'POST' }),
+  unpublish: (id: string) =>
+    apiRequest<Event>(`/admin/events/${id}/unpublish`, { method: 'POST' }),
+}
+
+// --- Utilisateurs -------------------------------------------------------------
+
+export interface UserCreatePayload {
+  email: string
+  password: string
+  role: UserRole
+  artist_id: string | null
+}
+
+export interface UserUpdatePayload {
+  email?: string
+  role?: UserRole
+  artist_id?: string | null
+  is_active?: boolean
+}
+
+export const usersApi = {
+  list: () => apiRequest<User[]>('/users'),
+  get: (id: string) => apiRequest<User>(`/users/${id}`),
+  create: (data: UserCreatePayload) => apiRequest<User>('/users', { method: 'POST', body: data }),
+  update: (id: string, data: UserUpdatePayload) =>
+    apiRequest<User>(`/users/${id}`, { method: 'PATCH', body: data }),
+  remove: (id: string) => apiRequest(`/users/${id}`, { method: 'DELETE' }),
+}
+
+// --- Actualités ---------------------------------------------------------------
+
+export interface NewsPayload {
+  title: string
+  content: string
+  cover_image_url: string | null
+}
+
+export const newsApi = {
+  list: () => apiRequest<News[]>('/admin/news'),
+  get: (id: string) => apiRequest<News>(`/admin/news/${id}`),
+  create: (data: NewsPayload) => apiRequest<News>('/admin/news', { method: 'POST', body: data }),
+  update: (id: string, data: Partial<NewsPayload>) =>
+    apiRequest<News>(`/admin/news/${id}`, { method: 'PATCH', body: data }),
+  remove: (id: string) => apiRequest(`/admin/news/${id}`, { method: 'DELETE' }),
+  publish: (id: string) => apiRequest<News>(`/admin/news/${id}/publish`, { method: 'POST' }),
+  unpublish: (id: string) => apiRequest<News>(`/admin/news/${id}/unpublish`, { method: 'POST' }),
+}
+
+// --- Messages de contact ------------------------------------------------------
+
+export const messagesApi = {
+  list: () => apiRequest<ContactMessage[]>('/admin/contact-messages'),
+  get: (id: string) => apiRequest<ContactMessage>(`/admin/contact-messages/${id}`),
+  markAsRead: (id: string) =>
+    apiRequest<ContactMessage>(`/admin/contact-messages/${id}/read`, { method: 'POST' }),
+  remove: (id: string) => apiRequest(`/admin/contact-messages/${id}`, { method: 'DELETE' }),
+}

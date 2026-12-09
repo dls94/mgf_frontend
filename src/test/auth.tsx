@@ -17,10 +17,14 @@ export function signIn(role: UserRole = 'ADMIN', id = 'admin-1') {
 }
 
 /** Rend un élément sur une route, avec l'authentification et le routeur. */
-export function renderAt(
-  element: ReactElement,
-  { path = '/', url = path, extraRoutes = [] as { path: string; text: string }[] } = {},
-) {
+interface RenderAtOptions {
+  path?: string
+  url?: string
+  extraRoutes?: { path: string; text: string }[]
+}
+
+export function renderAt(element: ReactElement, options: RenderAtOptions = {}) {
+  const { path = '/', url = path, extraRoutes = [] } = options
   return render(
     <AuthProvider>
       <MemoryRouter initialEntries={[url]}>

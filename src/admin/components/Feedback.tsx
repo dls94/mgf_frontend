@@ -29,7 +29,3 @@ export function SuccessBanner({ message }: MessageProps) {
 export function Loading() {
   return <p className="admin-loading">Chargement…</p>
 }
-
-export function errorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : 'Une erreur inattendue est survenue.'
-}
