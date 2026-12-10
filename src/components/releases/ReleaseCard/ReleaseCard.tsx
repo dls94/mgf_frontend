@@ -1,5 +1,8 @@
+import { Link } from 'react-router-dom'
+
 import type { Release } from '../../../types/release'
 import { RELEASE_TYPE_LABELS } from '../../../utils/format'
+import { listenUrl } from '../../../utils/release'
 import './ReleaseCard.css'
 
 type ReleaseCardProps = {
@@ -9,6 +12,7 @@ type ReleaseCardProps = {
 
 function ReleaseCard({ release, artistName }: ReleaseCardProps) {
   const year = release.release_date.slice(0, 4)
+  const listen = listenUrl(release)
 
   return (
     <article className="release-card">
@@ -23,16 +27,21 @@ function ReleaseCard({ release, artistName }: ReleaseCardProps) {
       </div>
 
       <div className="release-card__body">
-        <h3 className="release-card__title">{release.title}</h3>
+        <h3 className="release-card__title">
+          {/* Le lien couvre toute la carte (voir ::after dans le CSS). */}
+          <Link className="release-card__link" to={`/releases/${release.id}`}>
+            {release.title}
+          </Link>
+        </h3>
         {artistName && <p className="release-card__artist">{artistName}</p>}
         <p className="release-card__meta">
           {RELEASE_TYPE_LABELS[release.release_type]} · {year}
         </p>
 
-        {release.spotify_url && (
+        {listen && (
           <a
             className="release-card__listen"
-            href={release.spotify_url}
+            href={listen}
             target="_blank"
             rel="noreferrer"
             aria-label={`Écouter ${release.title}`}

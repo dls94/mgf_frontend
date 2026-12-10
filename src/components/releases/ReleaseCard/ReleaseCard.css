@@ -1,4 +1,5 @@
 .release-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -64,6 +65,28 @@
   text-transform: uppercase;
 }
 
+.release-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Toute la carte est cliquable. */
+.release-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.release-card__link:focus-visible {
+  outline: none;
+}
+
+.release-card:has(.release-card__link:focus-visible) {
+  outline: 2px solid var(--color-gold-button);
+  outline-offset: 2px;
+}
+
 .release-card__artist,
 .release-card__meta {
   margin: 0;
@@ -76,6 +99,8 @@
 }
 
 .release-card__listen {
+  position: relative;
+  z-index: 1;
   margin-top: auto;
   align-self: flex-end;
   padding: 0.3rem 0.8rem;

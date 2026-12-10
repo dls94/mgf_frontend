@@ -55,6 +55,25 @@ img {
   filter: brightness(1.06);
 }
 
+/* Variante contour, à côté d'un bouton or. */
+.button-outline {
+  display: inline-block;
+  padding: calc(0.55rem - 2px) calc(1.4rem - 2px);
+  color: inherit;
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+  border: 2px solid var(--color-gold-button);
+  border-radius: 999px;
+}
+
+.button-outline:hover {
+  background: rgba(208, 162, 74, 0.12);
+}
+
 /* Le pied de page reste en bas même sur une page courte. */
 .site {
   display: flex;

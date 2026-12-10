@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getArtists } from '../../services/api/artists'
@@ -36,13 +37,21 @@ beforeEach(() => {
 
 describe('Releases', () => {
   it('affiche le titre de la page', () => {
-    render(<Releases />)
+    render(
+      <MemoryRouter>
+        <Releases />
+      </MemoryRouter>,
+    )
 
     expect(screen.getByRole('heading', { name: /sorties/i, level: 1 })).toBeInTheDocument()
   })
 
   it('affiche les sorties, de la plus récente à la plus ancienne', async () => {
-    render(<Releases />)
+    render(
+      <MemoryRouter>
+        <Releases />
+      </MemoryRouter>,
+    )
 
     const titles = await screen.findAllByRole('heading', { level: 3 })
     expect(titles.map((title) => title.textContent)).toEqual(['Nuit Blanche', 'Horizons'])
@@ -51,14 +60,22 @@ describe('Releases', () => {
 
   it('indique un catalogue vide', async () => {
     vi.mocked(getReleases).mockResolvedValue([])
-    render(<Releases />)
+    render(
+      <MemoryRouter>
+        <Releases />
+      </MemoryRouter>,
+    )
 
     expect(await screen.findByText(/catalogue arrive bientôt/i)).toBeInTheDocument()
   })
 
   it('signale une erreur de chargement', async () => {
     vi.mocked(getReleases).mockRejectedValue(new Error('down'))
-    render(<Releases />)
+    render(
+      <MemoryRouter>
+        <Releases />
+      </MemoryRouter>,
+    )
 
     expect(await screen.findByRole('alert')).toHaveTextContent(/impossible de charger le catalogue/i)
   })

@@ -17,6 +17,8 @@ export interface Release {
   release_date: string
   cover_url: string | null
   spotify_url?: string | null
+  /** Lien unique vers toutes les plateformes (ampl.ink, Linktree…). */
+  smart_link_url?: string | null
   upc?: string | null
   is_published?: boolean
   is_featured?: boolean

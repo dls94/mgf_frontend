@@ -201,4 +201,35 @@ describe('formulaire sortie', () => {
     expect(await screen.findByRole('button', { name: 'Publier' })).toBeDisabled()
     expect(screen.getByText(/ajoutez une pochette et au moins un morceau/i)).toBeInTheDocument()
   })
+
+  it('enregistre le smart link de la sortie', async () => {
+    vi.mocked(releasesApi.get).mockResolvedValue(draft)
+    vi.mocked(releasesApi.update).mockResolvedValue({
+      ...draft,
+      smart_link_url: 'https://ampl.ink/paolaadams/release/tvm',
+    })
+    renderAt(<ReleaseFormPage />, { path: '/admin/releases/:id', url: '/admin/releases/r1' })
+
+    await userEvent.type(
+      await screen.findByLabelText(/smart link/i),
+      'https://ampl.ink/paolaadams/release/tvm',
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
+
+    expect(releasesApi.update).toHaveBeenCalledWith(
+      'r1',
+      expect.objectContaining({ smart_link_url: 'https://ampl.ink/paolaadams/release/tvm' }),
+    )
+  })
+
+  it('refuse un smart link invalide', async () => {
+    vi.mocked(releasesApi.get).mockResolvedValue(draft)
+    renderAt(<ReleaseFormPage />, { path: '/admin/releases/:id', url: '/admin/releases/r1' })
+
+    await userEvent.type(await screen.findByLabelText(/smart link/i), 'ampl.ink')
+    await userEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
+
+    expect(releasesApi.update).not.toHaveBeenCalled()
+  })
 })
+

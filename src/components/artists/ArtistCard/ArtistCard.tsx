@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 import type { Artist } from '../../../types/artist'
 import './ArtistCard.css'
 
@@ -18,7 +20,12 @@ function ArtistCard({ artist }: ArtistCardProps) {
         )}
       </div>
 
-      <h3 className="artist-card__name">{artist.name}</h3>
+      <h3 className="artist-card__name">
+        {/* Le lien couvre toute la carte (voir ::after dans le CSS). */}
+        <Link className="artist-card__link" to={`/artists/${artist.id}`}>
+          {artist.name}
+        </Link>
+      </h3>
 
       {artist.bio && <p className="artist-card__bio">{artist.bio}</p>}
 

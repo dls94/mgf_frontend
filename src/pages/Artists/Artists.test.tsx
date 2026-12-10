@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getCurrentArtists } from '../../services/api/artists'
@@ -33,20 +34,32 @@ beforeEach(() => {
 
 describe('Artists', () => {
   it('affiche le titre de la page', () => {
-    render(<Artists />)
+    render(
+      <MemoryRouter>
+        <Artists />
+      </MemoryRouter>,
+    )
 
     expect(screen.getByRole('heading', { name: /artistes/i, level: 1 })).toBeInTheDocument()
   })
 
   it('affiche les artistes récupérés depuis l’API', async () => {
-    render(<Artists />)
+    render(
+      <MemoryRouter>
+        <Artists />
+      </MemoryRouter>,
+    )
 
     expect(await screen.findByRole('heading', { name: 'Echo Urbain' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Magnify Soul' })).toBeInTheDocument()
   })
 
   it('ne charge que les artistes actuels pour le roster', async () => {
-    render(<Artists />)
+    render(
+      <MemoryRouter>
+        <Artists />
+      </MemoryRouter>,
+    )
 
     await screen.findByRole('heading', { name: 'Echo Urbain' })
     expect(getCurrentArtists).toHaveBeenCalled()
@@ -54,14 +67,22 @@ describe('Artists', () => {
 
   it('indique quand aucun artiste n’est encore présenté', async () => {
     vi.mocked(getCurrentArtists).mockResolvedValue([])
-    render(<Artists />)
+    render(
+      <MemoryRouter>
+        <Artists />
+      </MemoryRouter>,
+    )
 
     expect(await screen.findByText(/aucun artiste/i)).toBeInTheDocument()
   })
 
   it('signale une erreur de chargement', async () => {
     vi.mocked(getCurrentArtists).mockRejectedValue(new Error('down'))
-    render(<Artists />)
+    render(
+      <MemoryRouter>
+        <Artists />
+      </MemoryRouter>,
+    )
 
     expect(await screen.findByRole('alert')).toHaveTextContent(/impossible de charger les artistes/i)
   })
