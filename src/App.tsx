@@ -1,6 +1,7 @@
 import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom'
 
 import AdminLayout from './admin/components/AdminLayout'
+import AccountPage from './admin/pages/AccountPage'
 import ArtistFormPage from './admin/pages/artists/ArtistFormPage'
 import ArtistListPage from './admin/pages/artists/ArtistListPage'
 import DashboardPage from './admin/pages/DashboardPage'
@@ -87,6 +88,7 @@ function App() {
             <Route path="users" element={<UserListPage />} />
             <Route path="users/new" element={<UserFormPage />} />
             <Route path="users/:id" element={<UserFormPage />} />
+            <Route path="account" element={<AccountPage />} />
           </Route>
         </Routes>
       </BrowserRouter>
