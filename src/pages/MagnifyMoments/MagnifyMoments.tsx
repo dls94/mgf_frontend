@@ -1,3 +1,4 @@
+import logo from '../../assets/magnify-moment-logo.png'
 import LoadState from '../../components/ui/LoadState'
 import { MOMENTS_DEFAULT_BODY, MOMENTS_TITLE } from '../../config/moments'
 import { useAsync } from '../../hooks/useAsync'
@@ -51,7 +52,9 @@ function MagnifyMoments() {
       <header className="moments__hero">
         <div className="moments__inner">
           <p className="moments__kicker">Une émission Magnify Music</p>
-          <h1>{title}</h1>
+          <h1 className="moments__logo">
+            <img src={logo} alt={title} width={356} height={136} />
+          </h1>
           {!page.loading && (
             <div className="moments__intro">
               {paragraphs(body).map((text) => (

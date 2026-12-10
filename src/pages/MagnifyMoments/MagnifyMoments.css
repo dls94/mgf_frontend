@@ -49,6 +49,12 @@
   font-size: clamp(2rem, 5vw, 3.25rem);
 }
 
+.moments__logo img {
+  display: block;
+  width: min(320px, 80vw);
+  height: auto;
+}
+
 .moments__intro {
   max-width: 46rem;
   color: var(--moments-text-soft);
