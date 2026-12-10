@@ -52,3 +52,10 @@ npm test           # vitest
 npm run lint       # oxlint
 npm run build      # tsc + vite build
 ```
+
+## Déploiement
+
+`Dockerfile` construit le site (`npm run build`) et le sert avec Caddy
+(`deploy/Caddyfile`, routes de l'application renvoyées vers `index.html`). L'API est
+appelée sur le même domaine (`VITE_API_BASE_URL=/api/v1` par défaut). Le déploiement
+préprod/prod est décrit dans `mgf_api/deploy/README.md`.
