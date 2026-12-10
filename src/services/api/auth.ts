@@ -11,3 +11,10 @@ export function login(email: string, password: string): Promise<TokenResponse> {
 export function getMe(): Promise<AuthenticatedUser> {
   return apiRequest<AuthenticatedUser>('/auth/me')
 }
+
+export function changePassword(currentPassword: string, newPassword: string): Promise<unknown> {
+  return apiRequest('/auth/password', {
+    method: 'POST',
+    body: { current_password: currentPassword, new_password: newPassword },
+  })
+}

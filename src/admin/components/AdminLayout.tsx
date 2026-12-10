@@ -32,6 +32,7 @@ function AdminLayout() {
         </nav>
         <div className="admin__account">
           <span>{user?.email}</span>
+          <NavLink to="/admin/account">Mon compte</NavLink>
           <NavLink to="/">Voir le site</NavLink>
           <button
             type="button"
