@@ -9,12 +9,16 @@ import { errorMessage } from '../../../utils/errors'
 import { ROLE_LABELS } from '../../format'
 import { useAsync } from '../../../hooks/useAsync'
 import { useArtists } from '../../useArtistNames'
+import { deleteLockReason } from '../../userRights'
 
 function UserListPage() {
   const { user: currentUser } = useAuth()
   const { data: users, error, loading, setData } = useAsync(usersApi.list)
   const { nameOf } = useArtists()
   const [actionError, setActionError] = useState<string | null>(null)
+  // La liste fait foi : la session peut dater d'avant le compte propriétaire.
+  const isOwner =
+    users?.find((user) => user.id === currentUser?.id)?.is_owner ?? currentUser?.is_owner ?? false
 
   async function remove(id: string) {
     setActionError(null)
@@ -58,7 +62,10 @@ function UserListPage() {
                   <Link to={`/admin/users/${user.id}`}>{user.email}</Link>
                   {user.id === currentUser?.id && <span className="admin-muted"> (vous)</span>}
                 </td>
-                <td>{ROLE_LABELS[user.role]}</td>
+                <td>
+                  {ROLE_LABELS[user.role]}
+                  {user.is_owner && <> <span className="admin-badge admin-badge--published">Propriétaire</span></>}
+                </td>
                 <td>{nameOf(user.artist_id)}</td>
                 <td>
                   <span className={`admin-badge ${user.is_active ? 'admin-badge--published' : 'admin-badge--draft'}`}>
@@ -69,7 +76,8 @@ function UserListPage() {
                   <ConfirmButton
                     label="Supprimer"
                     question={`Supprimer ${user.email} ?`}
-                    disabled={user.id === currentUser?.id}
+                    disabled={deleteLockReason(user, currentUser?.id, isOwner) !== null}
+                    title={deleteLockReason(user, currentUser?.id, isOwner) ?? undefined}
                     onConfirm={() => remove(user.id)}
                   />
                 </td>

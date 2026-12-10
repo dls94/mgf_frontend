@@ -6,4 +6,5 @@ export interface User {
   role: UserRole
   artist_id: string | null
   is_active: boolean
+  is_owner: boolean
 }

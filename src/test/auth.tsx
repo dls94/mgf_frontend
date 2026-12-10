@@ -10,8 +10,8 @@ export function validToken(): string {
   return `h.${btoa(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 }))}.s`
 }
 
-export function signIn(role: UserRole = 'ADMIN', id = 'admin-1') {
-  const user = { id, email: `${role.toLowerCase()}@magnify.music`, role }
+export function signIn(role: UserRole = 'ADMIN', id = 'admin-1', isOwner = false) {
+  const user = { id, email: `${role.toLowerCase()}@magnify.music`, role, is_owner: isOwner }
   saveSession({ token: validToken(), user })
   return user
 }
