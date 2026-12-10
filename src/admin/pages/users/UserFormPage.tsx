@@ -11,7 +11,9 @@ import { ErrorBanner, Loading } from '../../components/Feedback'
 import { errorMessage } from '../../../utils/errors'
 import { ROLE_LABELS } from '../../format'
 import { useArtists } from '../../useArtistNames'
+import { rightsLockReason, OWNER_PRIVATE_HINT } from '../../userRights'
 import { hasErrors, isEmail } from '../../validation'
+import type { User } from '../../../types/user'
 import type { FormErrors } from '../../validation'
 
 interface UserForm {
@@ -47,24 +49,30 @@ function UserFormPage() {
   const [apiError, setApiError] = useState<string | null>(null)
   const [loading, setLoading] = useState(Boolean(id))
   const [saving, setSaving] = useState(false)
-  const isSelf = Boolean(id && id === currentUser?.id)
+  const [target, setTarget] = useState<User | null>(null)
+  const [actorIsOwner, setActorIsOwner] = useState(currentUser?.is_owner ?? false)
+  const lockReason = target ? rightsLockReason(target, currentUser?.id, actorIsOwner) : null
+  // Le compte propriétaire n'est modifiable que par lui-même.
+  const readOnly = Boolean(target?.is_owner && target.id !== currentUser?.id)
 
   useEffect(() => {
     if (!id) return
     usersApi
       .get(id)
-      .then((user) =>
+      .then((user) => {
+        setTarget(user)
+        if (user.id === currentUser?.id) setActorIsOwner(user.is_owner)
         setForm({
           email: user.email,
           password: '',
           role: user.role,
           artist_id: user.artist_id ?? '',
           is_active: user.is_active,
-        }),
-      )
+        })
+      })
       .catch((err: unknown) => setApiError(errorMessage(err)))
       .finally(() => setLoading(false))
-  }, [id])
+  }, [id, currentUser?.id])
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
@@ -108,6 +116,7 @@ function UserFormPage() {
       </header>
 
       <ErrorBanner message={apiError} />
+      {readOnly && <p className="admin-muted">{OWNER_PRIVATE_HINT}</p>}
       {loading ? (
         <Loading />
       ) : (
@@ -117,6 +126,7 @@ function UserFormPage() {
               type="email"
               autoComplete="off"
               value={form.email}
+              disabled={readOnly}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
             />
           </Field>
@@ -130,10 +140,10 @@ function UserFormPage() {
               />
             </Field>
           )}
-          <Field label="Rôle" hint={isSelf ? 'Vous ne pouvez pas modifier votre propre rôle.' : undefined}>
+          <Field label="Rôle" hint={lockReason ?? undefined}>
             <select
               value={form.role}
-              disabled={isSelf}
+              disabled={lockReason !== null}
               onChange={(e) => setForm({ ...form, role: e.target.value as UserRole })}
             >
               {Object.entries(ROLE_LABELS).map(([value, label]) => (
@@ -158,7 +168,7 @@ function UserFormPage() {
               <input
                 type="checkbox"
                 checked={form.is_active}
-                disabled={isSelf}
+                disabled={lockReason !== null}
                 onChange={(e) => setForm({ ...form, is_active: e.target.checked })}
               />
               Compte actif
@@ -166,7 +176,7 @@ function UserFormPage() {
           )}
 
           <div className="admin-form__actions">
-            <button type="submit" className="admin-button admin-button--primary" disabled={saving}>
+            <button type="submit" className="admin-button admin-button--primary" disabled={saving || readOnly}>
               {id ? 'Enregistrer' : 'Créer l’utilisateur'}
             </button>
           </div>

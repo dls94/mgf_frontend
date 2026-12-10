@@ -6,6 +6,8 @@ export interface AuthenticatedUser {
   id: string
   email: string
   role: UserRole
+  /** Absent des sessions ouvertes avant l'arrivée du compte propriétaire. */
+  is_owner?: boolean
 }
 
 export interface TokenResponse {

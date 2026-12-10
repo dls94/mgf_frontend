@@ -6,6 +6,8 @@ interface ConfirmButtonProps {
   question: string
   onConfirm: () => void | Promise<void>
   disabled?: boolean
+  /** Infobulle, par exemple pour expliquer pourquoi le bouton est désactivé. */
+  title?: string
 }
 
 /** Bouton de suppression en deux temps, sans fenêtre modale du navigateur. */
@@ -15,6 +17,7 @@ function ConfirmButton({
   question,
   onConfirm,
   disabled,
+  title,
 }: ConfirmButtonProps) {
   const [asking, setAsking] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -26,6 +29,7 @@ function ConfirmButton({
         className="admin-button admin-button--danger"
         onClick={() => setAsking(true)}
         disabled={disabled}
+        title={title}
       >
         {label}
       </button>
