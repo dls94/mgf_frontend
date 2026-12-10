@@ -113,6 +113,34 @@ describe('Home', () => {
     )
   })
 
+  it('ouvre la page de la sortie à la une et de son artiste', async () => {
+    renderHome()
+
+    const block = section(/à la une/i)
+    expect(await within(block).findByRole('link', { name: 'Écho Urbain' })).toHaveAttribute(
+      'href',
+      '/releases/release-0',
+    )
+    expect(within(block).getByRole('link', { name: /voir la sortie/i })).toHaveAttribute(
+      'href',
+      '/releases/release-0',
+    )
+    expect(await within(block).findByRole('link', { name: 'Léo Disco' })).toHaveAttribute(
+      'href',
+      '/artists/artist-1',
+    )
+  })
+
+  it('rend les sorties du catalogue cliquables', async () => {
+    renderHome()
+
+    const catalogue = section(/notre catalogue/i)
+    expect(await within(catalogue).findByRole('link', { name: 'Sortie 1' })).toHaveAttribute(
+      'href',
+      '/releases/release-1',
+    )
+  })
+
   it('indique quand aucune sortie n’est à la une', async () => {
     vi.mocked(getFeaturedRelease).mockResolvedValue(null)
     renderHome()

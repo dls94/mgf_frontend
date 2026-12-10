@@ -15,6 +15,14 @@ vi.mock('./pages/Releases/Releases', () => ({
   default: () => <h1>Releases</h1>,
 }))
 
+vi.mock('./pages/ReleaseDetail/ReleaseDetail', () => ({
+  default: () => <h1>Détail de sortie</h1>,
+}))
+
+vi.mock('./pages/ArtistDetail/ArtistDetail', () => ({
+  default: () => <h1>Détail d’artiste</h1>,
+}))
+
 vi.mock('./pages/Events/Events', () => ({
   default: () => <h1>Événements</h1>,
 }))
@@ -54,6 +62,22 @@ describe('App', () => {
         name: /artistes/i,
       }),
     ).toBeInTheDocument()
+  })
+
+  it('affiche la page d’une sortie', () => {
+    window.history.pushState({}, '', '/releases/r1')
+
+    render(<App />)
+
+    expect(screen.getByRole('heading', { name: 'Détail de sortie' })).toBeInTheDocument()
+  })
+
+  it('affiche la page d’un artiste', () => {
+    window.history.pushState({}, '', '/artists/a1')
+
+    render(<App />)
+
+    expect(screen.getByRole('heading', { name: 'Détail d’artiste' })).toBeInTheDocument()
   })
 
   it('affiche le pied de page sur la vitrine', () => {

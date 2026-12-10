@@ -21,12 +21,14 @@ import RequireRole from './auth/RequireRole'
 import Footer from './components/layout/Footer/Footer'
 import Header from './components/layout/Header/Header'
 import './components/layout/Header/Header.css'
+import ArtistDetail from './pages/ArtistDetail/ArtistDetail'
 import Artists from './pages/Artists/Artists'
 import Contact from './pages/Contact/Contact'
 import Events from './pages/Events/Events'
 import Home from './pages/Home/Home'
 import Legal from './pages/Legal/Legal'
 import NotFound from './pages/NotFound/NotFound'
+import ReleaseDetail from './pages/ReleaseDetail/ReleaseDetail'
 import Releases from './pages/Releases/Releases'
 
 function PublicLayout() {
@@ -49,7 +51,9 @@ function App() {
           <Route element={<PublicLayout />}>
             <Route path="/" element={<Home />} />
             <Route path="/artists" element={<Artists />} />
+            <Route path="/artists/:id" element={<ArtistDetail />} />
             <Route path="/releases" element={<Releases />} />
+            <Route path="/releases/:id" element={<ReleaseDetail />} />
             <Route path="/events" element={<Events />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/mentions-legales" element={<Legal />} />

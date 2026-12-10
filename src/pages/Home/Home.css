@@ -92,6 +92,27 @@
   text-transform: uppercase;
 }
 
+.featured__title a,
+.featured__artist a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.featured__title a:hover,
+.featured__artist a:hover {
+  color: var(--color-gold);
+}
+
+.featured__cover {
+  display: block;
+}
+
+.featured__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
 .featured__bio {
   margin: 0;
   color: var(--color-text-soft);

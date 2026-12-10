@@ -9,3 +9,7 @@ export function getArtists(): Promise<Artist[]> {
 export function getCurrentArtists(): Promise<Artist[]> {
   return apiGet<Artist[]>('/artists?current_only=true')
 }
+
+export function getArtist(id: string): Promise<Artist> {
+  return apiGet<Artist>(`/artists/${encodeURIComponent(id)}`)
+}

@@ -38,6 +38,7 @@ export interface ReleasePayload {
   cover_url?: string | null
   upc?: string | null
   spotify_url?: string | null
+  smart_link_url?: string | null
 }
 
 export interface TrackPayload {

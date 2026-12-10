@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 
 import ArtistCard from './ArtistCard'
@@ -15,7 +16,11 @@ const artist = {
 
 describe('ArtistCard', () => {
   it('affiche les informations principales de l’artiste', () => {
-    render(<ArtistCard artist={artist} />)
+    render(
+      <MemoryRouter>
+        <ArtistCard artist={artist} />
+      </MemoryRouter>,
+    )
 
     expect(
       screen.getByRole('heading', { name: 'Echo Urbain' }),
@@ -29,7 +34,11 @@ describe('ArtistCard', () => {
   })
 
   it('expose les liens Spotify et Instagram lorsqu’ils existent', () => {
-    render(<ArtistCard artist={artist} />)
+    render(
+      <MemoryRouter>
+        <ArtistCard artist={artist} />
+      </MemoryRouter>,
+    )
 
     expect(screen.getByRole('link', { name: /spotify/i })).toHaveAttribute(
       'href',
@@ -40,5 +49,15 @@ describe('ArtistCard', () => {
       'href',
       artist.instagram_url,
     )
+  })
+
+  it('ouvre la page de l’artiste', () => {
+    render(
+      <MemoryRouter>
+        <ArtistCard artist={artist} />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole('link', { name: 'Echo Urbain' })).toHaveAttribute('href', '/artists/artist-1')
   })
 })

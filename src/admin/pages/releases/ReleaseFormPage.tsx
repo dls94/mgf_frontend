@@ -23,6 +23,7 @@ interface ReleaseForm {
   release_date: string
   cover_url: string
   spotify_url: string
+  smart_link_url: string
   upc: string
 }
 
@@ -33,6 +34,7 @@ const EMPTY: ReleaseForm = {
   release_date: '',
   cover_url: '',
   spotify_url: '',
+  smart_link_url: '',
   upc: '',
 }
 
@@ -43,6 +45,8 @@ function validate(form: ReleaseForm): FormErrors<ReleaseForm> {
   if (form.cover_url.trim() && !isUrl(form.cover_url)) errors.cover_url = 'Lien invalide (https://…).'
   if (form.spotify_url.trim() && !isUrl(form.spotify_url))
     errors.spotify_url = 'Lien invalide (https://…).'
+  if (form.smart_link_url.trim() && !isUrl(form.smart_link_url))
+    errors.smart_link_url = 'Lien invalide (https://…).'
   return errors
 }
 
@@ -54,6 +58,7 @@ function toForm(release: Release): ReleaseForm {
     release_date: release.release_date,
     cover_url: release.cover_url ?? '',
     spotify_url: release.spotify_url ?? '',
+    smart_link_url: release.smart_link_url ?? '',
     upc: release.upc ?? '',
   }
 }
@@ -109,6 +114,7 @@ function ReleaseFormPage() {
         const saved = await releasesApi.update(id, {
           ...base,
           spotify_url: emptyToNull(form.spotify_url),
+          smart_link_url: emptyToNull(form.smart_link_url),
           upc: emptyToNull(form.upc),
         })
         setRelease(saved)
@@ -181,6 +187,9 @@ function ReleaseFormPage() {
               <>
                 <Field label="Lien Spotify" error={errors.spotify_url}>
                   <input type="url" {...bind('spotify_url')} />
+                </Field>
+                <Field label="Smart link (ampl.ink, Linktree…)" error={errors.smart_link_url}>
+                  <input type="url" {...bind('smart_link_url')} />
                 </Field>
                 <Field label="UPC (code-barres)">
                   <input type="text" {...bind('upc')} />

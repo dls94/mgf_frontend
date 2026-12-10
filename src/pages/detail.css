@@ -1,0 +1,209 @@
+/* Pages de détail (sortie, artiste) : bandeau bleu nuit + contenu. */
+.detail-hero {
+  padding: clamp(1.5rem, 4vw, 2.5rem) 0 clamp(2.5rem, 6vw, 4rem);
+  color: var(--color-white);
+  background:
+    radial-gradient(circle at 85% 20%, rgba(208, 162, 74, 0.12), transparent 45%),
+    var(--color-navy);
+}
+
+.detail-hero__inner {
+  width: min(100% - 2.5rem, var(--content-width));
+  margin: 0 auto;
+}
+
+.detail-hero__back {
+  display: inline-block;
+  margin-bottom: var(--space-md);
+  color: var(--color-gold-light);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.detail-hero__back:hover {
+  text-decoration: underline;
+}
+
+.detail-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(200px, 340px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.detail-hero__cover {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--color-navy-deep);
+  border-radius: 4px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.detail-hero__cover img,
+.detail-hero__cover .release-card__placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-hero__cover--portrait {
+  border-bottom: 3px solid var(--color-gold-button);
+}
+
+.detail-hero__initial {
+  color: var(--color-gold-button);
+  font-size: 6rem;
+  font-weight: 300;
+}
+
+.detail-hero__eyebrow {
+  margin: 0;
+  color: var(--color-gold-button);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.detail-hero__title {
+  margin: 0.3rem 0 0;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.detail-hero__subtitle {
+  margin: 0.4rem 0 0;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+
+.detail-hero__subtitle a {
+  color: var(--color-gold-light);
+  text-decoration: none;
+}
+
+.detail-hero__subtitle a:hover {
+  text-decoration: underline;
+}
+
+.detail-hero__meta {
+  margin: var(--space-sm) 0 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+}
+
+.detail-hero__bio {
+  max-width: 620px;
+  margin: var(--space-sm) 0 0;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+/* Liens d'écoute façon Linktree : gros boutons empilés. */
+.listen-links {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 420px;
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listen-links--inline {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: none;
+}
+
+.listen-links__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 0.85rem 1.4rem;
+  color: var(--color-white);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+  border: 2px solid var(--color-gold-button);
+  border-radius: 999px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.listen-links__item:hover {
+  background: rgba(208, 162, 74, 0.15);
+  transform: translateY(-1px);
+}
+
+.listen-links__item--primary {
+  color: var(--color-navy);
+  background: var(--color-gold-button);
+}
+
+.listen-links__item--primary:hover {
+  background: var(--color-gold-button);
+  filter: brightness(1.06);
+}
+
+.detail-section__title {
+  margin: 0 0 var(--space-md);
+  font-size: 1.4rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Liste des titres */
+.tracklist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.tracklist__item {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.9rem 0.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tracklist__number {
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+.tracklist__title {
+  font-weight: 600;
+}
+
+.tracklist__duration {
+  color: var(--color-text-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  .detail-hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-hero__cover {
+    width: min(100%, 320px);
+  }
+
+  .listen-links {
+    max-width: none;
+  }
+}

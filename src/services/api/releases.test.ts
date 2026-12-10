@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { getReleases } from './releases'
+import { getRelease, getReleases } from './releases'
 
 describe('getReleases', () => {
   it('récupère la liste des sorties', async () => {
@@ -29,6 +29,21 @@ describe('getReleases', () => {
       expect.objectContaining({
         method: 'GET',
       }),
+    )
+  })
+})
+describe('getRelease', () => {
+  it('récupère une sortie publiée par son identifiant', async () => {
+    const release = { id: 'r1', title: 'TVM' }
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({ ok: true, json: vi.fn().mockResolvedValue(release) }),
+    )
+
+    await expect(getRelease('r1')).resolves.toEqual(release)
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringMatching(/\/releases\/r1$/),
+      expect.objectContaining({ method: 'GET' }),
     )
   })
 })
