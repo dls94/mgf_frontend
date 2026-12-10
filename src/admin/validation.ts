@@ -46,3 +46,16 @@ export function emptyToNull(value: string): string | null {
 export function hasErrors<T>(errors: FormErrors<T>): boolean {
   return Object.values(errors).some(Boolean)
 }
+
+/** Lien vers une vidéo YouTube (youtube.com/watch, youtu.be, /live, /shorts, /embed). */
+export function isYoutubeUrl(value: string): boolean {
+  if (!isUrl(value)) return false
+  const url = new URL(value.trim())
+  const host = url.hostname.toLowerCase()
+  const id = /^[A-Za-z0-9_-]{11}$/
+  if (host === 'youtu.be') return id.test(url.pathname.split('/')[1] ?? '')
+  if (!['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(host)) return false
+  const parts = url.pathname.split('/').filter(Boolean)
+  if (parts.length === 1 && parts[0] === 'watch') return id.test(url.searchParams.get('v') ?? '')
+  return parts.length >= 2 && ['live', 'embed', 'shorts', 'v'].includes(parts[0]) && id.test(parts[1])
+}

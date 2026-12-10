@@ -9,6 +9,7 @@ const LINKS = [
   { to: '/admin/releases', label: 'Sorties' },
   { to: '/admin/events', label: 'Événements' },
   { to: '/admin/news', label: 'Actualités' },
+  { to: '/admin/moments', label: 'Magnify Moment' },
   { to: '/admin/messages', label: 'Messages' },
   { to: '/admin/users', label: 'Utilisateurs' },
 ]

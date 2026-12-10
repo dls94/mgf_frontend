@@ -3,10 +3,11 @@ import type { Artist } from '../../types/artist'
 import type { UserRole } from '../../types/auth'
 import type { ContactMessage } from '../../types/contact'
 import type { Event, EventType } from '../../types/event'
+import type { Moment, SitePage } from '../../types/moment'
 import type { News } from '../../types/news'
 import type { Release, ReleaseType } from '../../types/release'
 import type { User } from '../../types/user'
-import { apiRequest } from './client'
+import { ApiError, apiRequest } from './client'
 
 // --- Artistes -----------------------------------------------------------------
 
@@ -144,4 +145,43 @@ export const messagesApi = {
   markAsRead: (id: string) =>
     apiRequest<ContactMessage>(`/admin/contact-messages/${id}/read`, { method: 'POST' }),
   remove: (id: string) => apiRequest(`/admin/contact-messages/${id}`, { method: 'DELETE' }),
+}
+
+// --- Magnify Moment -----------------------------------------------------------
+
+export interface MomentPayload {
+  guest_name: string
+  youtube_url: string
+  title: string | null
+  description: string | null
+  recorded_on: string | null
+}
+
+export const momentsApi = {
+  list: () => apiRequest<Moment[]>('/admin/moments'),
+  get: (id: string) => apiRequest<Moment>(`/admin/moments/${id}`),
+  create: (data: MomentPayload) =>
+    apiRequest<Moment>('/admin/moments', { method: 'POST', body: data }),
+  update: (id: string, data: Partial<MomentPayload>) =>
+    apiRequest<Moment>(`/admin/moments/${id}`, { method: 'PATCH', body: data }),
+  remove: (id: string) => apiRequest(`/admin/moments/${id}`, { method: 'DELETE' }),
+  publish: (id: string) => apiRequest<Moment>(`/admin/moments/${id}/publish`, { method: 'POST' }),
+  unpublish: (id: string) =>
+    apiRequest<Moment>(`/admin/moments/${id}/unpublish`, { method: 'POST' }),
+}
+
+// --- Pages de contenu ---------------------------------------------------------
+
+export const pagesApi = {
+  /** null tant que la page n'a jamais été enregistrée. */
+  get: async (slug: string): Promise<SitePage | null> => {
+    try {
+      return await apiRequest<SitePage>(`/pages/${slug}`)
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 404) return null
+      throw err
+    }
+  },
+  save: (slug: string, data: { title: string; body: string }) =>
+    apiRequest<SitePage>(`/admin/pages/${slug}`, { method: 'PUT', body: data }),
 }
