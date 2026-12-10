@@ -59,3 +59,7 @@ npm run build      # tsc + vite build
 (`deploy/Caddyfile`, routes de l'application renvoyées vers `index.html`). L'API est
 appelée sur le même domaine (`VITE_API_BASE_URL=/api/v1` par défaut). Le déploiement
 préprod/prod est décrit dans `mgf_api/deploy/README.md`.
+
+CI : à chaque PR, lint + tests + build (GitHub Actions). Après fusion sur `main`, si tout
+passe, la préprod est mise à jour automatiquement (secrets `VPS_SSH_KEY` et
+`VPS_KNOWN_HOSTS`, voir `mgf_api/deploy/README.md`).
