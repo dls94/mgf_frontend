@@ -27,6 +27,10 @@ describe('Header', () => {
     expect(screen.getByRole('link', { name: /sorties/i })).toHaveAttribute('href', '/releases')
     expect(screen.getByRole('link', { name: /concerts/i })).toHaveAttribute('href', '/events')
     expect(screen.getByRole('link', { name: /contact/i })).toHaveAttribute('href', '/contact')
+    expect(screen.getByRole('link', { name: 'Magnify Moment' })).toHaveAttribute(
+      'href',
+      '/magnify-moment',
+    )
   })
 
   it('marque la page courante comme active', () => {

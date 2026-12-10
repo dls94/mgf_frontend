@@ -10,6 +10,9 @@ import EventListPage from './admin/pages/events/EventListPage'
 import LoginPage from './admin/pages/LoginPage'
 import MessageDetailPage from './admin/pages/messages/MessageDetailPage'
 import MessageListPage from './admin/pages/messages/MessageListPage'
+import MomentFormPage from './admin/pages/moments/MomentFormPage'
+import MomentListPage from './admin/pages/moments/MomentListPage'
+import MomentsPresentationPage from './admin/pages/moments/MomentsPresentationPage'
 import NewsFormPage from './admin/pages/news/NewsFormPage'
 import NewsListPage from './admin/pages/news/NewsListPage'
 import ReleaseFormPage from './admin/pages/releases/ReleaseFormPage'
@@ -28,6 +31,7 @@ import Contact from './pages/Contact/Contact'
 import Events from './pages/Events/Events'
 import Home from './pages/Home/Home'
 import Legal from './pages/Legal/Legal'
+import MagnifyMoments from './pages/MagnifyMoments/MagnifyMoments'
 import NotFound from './pages/NotFound/NotFound'
 import ReleaseDetail from './pages/ReleaseDetail/ReleaseDetail'
 import Releases from './pages/Releases/Releases'
@@ -56,6 +60,7 @@ function App() {
             <Route path="/releases" element={<Releases />} />
             <Route path="/releases/:id" element={<ReleaseDetail />} />
             <Route path="/events" element={<Events />} />
+            <Route path="/magnify-moment" element={<MagnifyMoments />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/mentions-legales" element={<Legal />} />
             <Route path="*" element={<NotFound />} />
@@ -83,6 +88,10 @@ function App() {
             <Route path="news" element={<NewsListPage />} />
             <Route path="news/new" element={<NewsFormPage />} />
             <Route path="news/:id" element={<NewsFormPage />} />
+            <Route path="moments" element={<MomentListPage />} />
+            <Route path="moments/new" element={<MomentFormPage />} />
+            <Route path="moments/presentation" element={<MomentsPresentationPage />} />
+            <Route path="moments/:id" element={<MomentFormPage />} />
             <Route path="messages" element={<MessageListPage />} />
             <Route path="messages/:id" element={<MessageDetailPage />} />
             <Route path="users" element={<UserListPage />} />

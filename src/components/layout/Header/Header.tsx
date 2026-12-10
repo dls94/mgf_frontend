@@ -8,6 +8,7 @@ const LINKS = [
   { to: '/artists', label: 'Artistes' },
   { to: '/releases', label: 'Sorties' },
   { to: '/events', label: 'Concerts' },
+  { to: '/magnify-moment', label: 'Magnify Moment' },
 ]
 
 function Header() {

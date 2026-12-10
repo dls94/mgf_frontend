@@ -1,0 +1,165 @@
+/*
+ * Magnify Moment a sa propre charte graphique, distincte de celle du label.
+ * Tout le style de la page est ici, sous .moments : pour ajuster la charte,
+ * il suffit de changer ces variables (couleurs, polices).
+ * Bleu #24628b et blanc relevés sur le logo Magnify Moment.
+ */
+.moments {
+  --moments-bg: #24628b;
+  --moments-bg-deep: #1b4d6e;
+  --moments-surface: #1d5376;
+  --moments-text: #ffffff;
+  --moments-text-soft: rgba(255, 255, 255, 0.85);
+  --moments-accent: #cfe4f3;
+  --moments-font-title: var(--font-display, sans-serif);
+  --moments-font-body: var(--font-display, sans-serif);
+
+  color: var(--moments-text);
+  background: var(--moments-bg);
+  font-family: var(--moments-font-body);
+}
+
+.moments__inner {
+  width: min(100% - 2 * var(--space-md), var(--content-width));
+  margin-inline: auto;
+}
+
+.moments__hero {
+  padding: var(--space-xl) 0 var(--space-lg);
+  background: linear-gradient(180deg, var(--moments-bg) 0%, var(--moments-bg-deep) 100%);
+}
+
+.moments__kicker {
+  margin: 0 0 var(--space-xs);
+  color: var(--moments-accent);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.moments h1,
+.moments h2 {
+  font-family: var(--moments-font-title);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.moments h1 {
+  margin: 0 0 var(--space-md);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.moments__logo img {
+  display: block;
+  width: min(320px, 80vw);
+  height: auto;
+}
+
+.moments__intro {
+  max-width: 46rem;
+  color: var(--moments-text-soft);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.moments__list {
+  padding: var(--space-lg) 0 var(--space-xl);
+}
+
+.moments h2 {
+  margin: 0 0 var(--space-md);
+  font-size: 1.5rem;
+}
+
+.moments__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.moments__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  padding-bottom: var(--space-sm);
+  color: inherit;
+  text-decoration: none;
+  background: var(--moments-surface);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.moments__card:hover,
+.moments__card:focus-visible {
+  transform: translateY(-3px);
+}
+
+.moments__card:focus-visible {
+  outline: 2px solid var(--moments-accent);
+  outline-offset: 3px;
+}
+
+.moments__thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  margin-bottom: var(--space-xs);
+  background: var(--moments-bg-deep);
+}
+
+.moments__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.moments__play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(27, 77, 110, 0.8);
+  transform: translate(-50%, -50%);
+}
+
+.moments__play::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  border-style: solid;
+  border-width: 10px 0 10px 16px;
+  border-color: transparent transparent transparent var(--moments-text);
+  transform: translate(-50%, -50%);
+}
+
+.moments__guest,
+.moments__title,
+.moments__date {
+  padding-inline: var(--space-sm);
+}
+
+.moments__guest {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.moments__title {
+  color: var(--moments-text-soft);
+}
+
+.moments__date {
+  color: var(--moments-accent);
+  font-size: 0.85rem;
+}
+
+.moments .load-state {
+  color: var(--moments-text-soft);
+}
