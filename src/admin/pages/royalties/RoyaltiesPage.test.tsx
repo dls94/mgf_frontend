@@ -34,6 +34,7 @@ const empty: RoyaltyDashboard = {
   by_track: [],
   by_store: [],
   by_country: [],
+  by_distributor: [],
   estimated_months: [],
 }
 
@@ -52,6 +53,7 @@ const full: RoyaltyDashboard = {
   by_track: [bucket('FR9W1', 500, 'Le Beau Jour')],
   by_store: [bucket('Spotify', 1300)],
   by_country: [bucket('FR', 900)],
+  by_distributor: [bucket('DistroKid', 2400), bucket('iMusician', 1050)],
   estimated_months: ['2026-10'],
 }
 
@@ -120,6 +122,7 @@ describe('page Revenus', () => {
       last_date_inserted: '2026-11-27',
       total_earnings_usd: 3756.36,
       imported_by: null,
+      distributor: 'iMusician',
       imported_at: '2026-12-11T12:00:00Z',
     })
     renderAt(<RoyaltiesPage />)
@@ -127,10 +130,10 @@ describe('page Revenus', () => {
     const calls = vi.mocked(royaltiesApi.dashboard).mock.calls.length
 
     const file = new File(['x'], 'results.csv', { type: 'text/csv' })
-    await userEvent.upload(screen.getByLabelText('Rapport DistroKid'), file)
+    await userEvent.upload(screen.getByLabelText('Relevé de ventes'), file)
     await userEvent.click(screen.getByRole('button', { name: 'Importer' }))
 
-    expect(await screen.findByText(/lignes importées/)).toBeInTheDocument()
+    expect(await screen.findByText(/iMusician : 34\s?723 lignes importées/)).toBeInTheDocument()
     expect(royaltiesApi.importReport).toHaveBeenCalledWith(file)
     await waitFor(() =>
       expect(vi.mocked(royaltiesApi.dashboard).mock.calls.length).toBeGreaterThan(calls),
@@ -145,9 +148,22 @@ describe('page Revenus', () => {
     renderAt(<RoyaltiesPage />)
     await screen.findByText(/aucune donnée/i)
 
-    await userEvent.upload(screen.getByLabelText('Rapport DistroKid'), new File(['x'], 'a.csv'))
+    await userEvent.upload(screen.getByLabelText('Relevé de ventes'), new File(['x'], 'a.csv'))
     await userEvent.click(screen.getByRole('button', { name: 'Importer' }))
 
     expect(await screen.findByRole('alert')).toHaveTextContent(/ne ressemble pas/)
+  })
+
+  it('filtre sur un distributeur', async () => {
+    vi.mocked(royaltiesApi.dashboard).mockResolvedValue(full)
+    renderAt(<RoyaltiesPage />)
+
+    const panel = (await screen.findByRole('heading', { name: 'Distributeurs' })).closest('section')!
+    await userEvent.click(within(panel).getByRole('button', { name: 'iMusician' }))
+
+    await waitFor(() =>
+      expect(royaltiesApi.dashboard).toHaveBeenCalledWith({ distributor: 'iMusician' }),
+    )
+    expect(screen.getByRole('combobox', { name: 'Distributeur' })).toHaveValue('iMusician')
   })
 })

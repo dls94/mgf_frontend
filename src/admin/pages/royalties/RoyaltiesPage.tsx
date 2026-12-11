@@ -89,8 +89,7 @@ function RoyaltiesPage() {
 
       {options.data && !hasData && (
         <p className="admin-muted">
-          Aucune donnée pour l’instant. Importe l’export « Excruciating detail » de DistroKid
-          ci-dessus.
+          Aucune donnée pour l’instant. Importe un relevé DistroKid ou iMusician ci-dessus.
         </p>
       )}
 
@@ -127,6 +126,22 @@ function RoyaltiesPage() {
                 ))}
               </select>
             </label>
+            {(options.data?.by_distributor.length ?? 0) > 1 && (
+              <label>
+                Distributeur
+                <select
+                  value={filters.distributor ?? ''}
+                  onChange={(e) => setFilter('distributor', e.target.value)}
+                >
+                  <option value="">Tous</option>
+                  {options.data?.by_distributor.map((row) => (
+                    <option key={row.key} value={row.key}>
+                      {row.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <label>
               Plateforme
               <select
@@ -209,6 +224,13 @@ function RoyaltiesPage() {
                   rows={dashboard.by_store}
                   onSelect={(row) => setFilter('store', row.key)}
                 />
+                {dashboard.by_distributor.length > 1 && (
+                  <RankingTable
+                    title="Distributeurs"
+                    rows={dashboard.by_distributor}
+                    onSelect={(row) => setFilter('distributor', row.key)}
+                  />
+                )}
                 <RankingTable
                   title="Pays"
                   rows={dashboard.by_country}
@@ -271,7 +293,9 @@ function ImportPanel({ onImported }: { onImported: () => void }) {
       const replaced = result.replaced_line_count
         ? `, ${formatCount(result.replaced_line_count)} anciennes lignes remplacées`
         : ''
-      setSuccess(`${formatCount(result.line_count)} lignes importées${replaced}.`)
+      setSuccess(
+        `${result.distributor} : ${formatCount(result.line_count)} lignes importées${replaced}.`,
+      )
       setFile(null)
       if (input.current) input.current.value = ''
       onImported()
@@ -284,14 +308,15 @@ function ImportPanel({ onImported }: { onImported: () => void }) {
 
   return (
     <section className="admin-panel royalty-import">
-      <h2>Importer un rapport DistroKid</h2>
+      <h2>Importer un relevé de ventes</h2>
       <p className="admin-muted">
-        Fichier CSV ou TSV « Excruciating detail ». Tu peux réimporter tout l’historique : les
-        lignes déjà présentes sont remplacées, rien n’est compté deux fois.
+        DistroKid (export « Excruciating detail ») ou iMusician (relevé de ventes), le format est
+        reconnu tout seul. Tu peux réimporter tout l’historique : les lignes déjà présentes sont
+        remplacées, rien n’est compté deux fois.
       </p>
       <div className="royalty-import__row">
         <label className="visually-hidden" htmlFor="royalty-file">
-          Rapport DistroKid
+          Relevé de ventes
         </label>
         <input
           id="royalty-file"
@@ -353,6 +378,7 @@ function ImportHistory({ imports }: { imports: RoyaltyImportList }) {
         <thead>
           <tr>
             <th scope="col">Fichier</th>
+            <th scope="col">Distributeur</th>
             <th scope="col">Importé le</th>
             <th scope="col" className="royalty-num">
               Lignes
@@ -366,6 +392,7 @@ function ImportHistory({ imports }: { imports: RoyaltyImportList }) {
           {imports.map((item) => (
             <tr key={item.id}>
               <td>{item.filename}</td>
+              <td>{item.distributor}</td>
               <td>{formatDateTime(item.imported_at)}</td>
               <td className="royalty-num">{formatCount(item.line_count)}</td>
               <td className="royalty-num">{formatUsd(item.total_earnings_usd)}</td>
