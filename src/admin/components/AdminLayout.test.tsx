@@ -31,7 +31,7 @@ describe('AdminLayout', () => {
     renderLayout()
 
     const nav = screen.getByRole('navigation', { name: /back-office/i })
-    for (const label of ['Artistes', 'Sorties', 'Événements', 'Actualités', 'Messages', 'Utilisateurs']) {
+    for (const label of ['Artistes', 'Sorties', 'Événements', 'Actualités', 'Messages', 'Revenus', 'Utilisateurs']) {
       expect(nav).toHaveTextContent(label)
     }
     expect(screen.getByText('admin@magnify.music')).toBeInTheDocument()

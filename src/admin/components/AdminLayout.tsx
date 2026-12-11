@@ -11,6 +11,7 @@ const LINKS = [
   { to: '/admin/news', label: 'Actualités' },
   { to: '/admin/moments', label: 'Magnify Moment' },
   { to: '/admin/messages', label: 'Messages' },
+  { to: '/admin/royalties', label: 'Revenus' },
   { to: '/admin/users', label: 'Utilisateurs' },
 ]
 

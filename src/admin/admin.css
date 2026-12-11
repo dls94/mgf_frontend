@@ -515,3 +515,201 @@
     overflow-x: auto;
   }
 }
+
+/* --- Revenus DistroKid --------------------------------------------------- */
+
+.royalty-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.royalty-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.royalty-filters input,
+.royalty-filters select {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--admin-line);
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.royalty-chip {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 999px;
+  background: #fbf5e8;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.royalty-dashboard.is-loading {
+  opacity: 0.6;
+}
+
+.royalty-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--admin-line);
+  border-top: 3px solid var(--color-gold);
+  border-radius: 6px;
+  background: var(--color-white);
+}
+
+.royalty-stat__label {
+  font-weight: 600;
+}
+
+.royalty-stat__value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.royalty-stat__value--small {
+  font-size: 1.1rem;
+}
+
+.royalty-stat__detail {
+  color: var(--admin-muted);
+  font-size: 0.8rem;
+}
+
+.royalty-import__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.royalty-chart {
+  margin: 0;
+}
+
+.royalty-chart__tooltip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  min-height: 1.6rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.royalty-chart__plot {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 220px;
+  border-bottom: 1px solid var(--admin-line);
+}
+
+.royalty-chart__slot {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.royalty-chart__slot:hover,
+.royalty-chart__slot.is-active {
+  background: var(--admin-surface);
+}
+
+.royalty-chart__bar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: var(--admin-navy);
+}
+
+.royalty-chart__slot.is-active .royalty-chart__bar {
+  background: var(--color-gold);
+}
+
+.royalty-chart__axis {
+  display: flex;
+  gap: 2px;
+  color: var(--admin-muted);
+  font-size: 0.7rem;
+}
+
+.royalty-chart__axis span {
+  flex: 1;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.royalty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.royalty-ranking td:first-child {
+  position: relative;
+}
+
+.royalty-share {
+  display: block;
+  height: 3px;
+  margin-top: 0.3rem;
+  border-radius: 2px;
+  background: var(--color-gold);
+}
+
+.royalty-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.royalty-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--admin-line);
+  cursor: pointer;
+}
+
+.royalty-link:hover {
+  text-decoration-color: var(--color-gold);
+}
+
+.royalties .admin-stats {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.royalty-ranking {
+  min-width: 0;
+}
+
+.royalty-ranking .admin-table {
+  width: 100%;
+  font-size: 0.85rem;
+}
+
+.royalty-ranking .admin-table th,
+.royalty-ranking .admin-table td {
+  padding-inline: 0.5rem;
+}

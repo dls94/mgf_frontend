@@ -17,6 +17,7 @@ import NewsFormPage from './admin/pages/news/NewsFormPage'
 import NewsListPage from './admin/pages/news/NewsListPage'
 import ReleaseFormPage from './admin/pages/releases/ReleaseFormPage'
 import ReleaseListPage from './admin/pages/releases/ReleaseListPage'
+import RoyaltiesPage from './admin/pages/royalties/RoyaltiesPage'
 import UserFormPage from './admin/pages/users/UserFormPage'
 import UserListPage from './admin/pages/users/UserListPage'
 import './admin/admin.css'
@@ -94,6 +95,7 @@ function App() {
             <Route path="moments/:id" element={<MomentFormPage />} />
             <Route path="messages" element={<MessageListPage />} />
             <Route path="messages/:id" element={<MessageDetailPage />} />
+            <Route path="royalties" element={<RoyaltiesPage />} />
             <Route path="users" element={<UserListPage />} />
             <Route path="users/new" element={<UserFormPage />} />
             <Route path="users/:id" element={<UserFormPage />} />
