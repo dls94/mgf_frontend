@@ -236,9 +236,9 @@ function Totals({ dashboard }: { dashboard: RoyaltyDashboard }) {
   return (
     <div className="admin-stats">
       <div className="royalty-stat">
-        <span className="royalty-stat__label">Gains</span>
+        <span className="royalty-stat__label">Revenus générés</span>
         <span className="royalty-stat__value">{formatEur(totals.earnings_eur)}</span>
-        <span className="royalty-stat__detail">{formatUsd(totals.earnings_usd)} versés par DistroKid</span>
+        <span className="royalty-stat__detail">{formatUsd(totals.earnings_usd)} générés (avant retraits)</span>
       </div>
       <div className="royalty-stat">
         <span className="royalty-stat__label">Écoutes et ventes</span>

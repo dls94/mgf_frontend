@@ -76,7 +76,7 @@ describe('page Revenus', () => {
     renderAt(<RoyaltiesPage />)
 
     expect(await screen.findByText(/3\s?478,11\s?€/)).toBeInTheDocument()
-    expect(screen.getByText(/3\s?756,36\s?\$US versés par DistroKid/)).toBeInTheDocument()
+    expect(screen.getByText(/3\s?756,36\s?\$US générés/)).toBeInTheDocument()
     expect(screen.getByText(/^1\s?009\s?421$/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Éclat' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'France' })).toBeInTheDocument()
