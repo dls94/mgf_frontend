@@ -6,6 +6,11 @@ import type { Event, EventType } from '../../types/event'
 import type { Moment, SitePage } from '../../types/moment'
 import type { News } from '../../types/news'
 import type { Release, ReleaseType } from '../../types/release'
+import type {
+  RoyaltyDashboard,
+  RoyaltyFilters,
+  RoyaltyImport,
+} from '../../types/royalty'
 import type { User } from '../../types/user'
 import { ApiError, apiRequest } from './client'
 
@@ -184,4 +189,30 @@ export const pagesApi = {
   },
   save: (slug: string, data: { title: string; body: string }) =>
     apiRequest<SitePage>(`/admin/pages/${slug}`, { method: 'PUT', body: data }),
+}
+
+// --- Revenus DistroKid ---------------------------------------------------------
+
+function royaltyQuery(filters: RoyaltyFilters, extra: Record<string, string> = {}): string {
+  const params = new URLSearchParams(extra)
+  for (const [key, value] of Object.entries(filters)) {
+    if (value) params.set(key, value)
+  }
+  const query = params.toString()
+  return query ? `?${query}` : ''
+}
+
+export const royaltiesApi = {
+  dashboard: (filters: RoyaltyFilters = {}, limit = 10) =>
+    apiRequest<RoyaltyDashboard>(
+      `/admin/royalties/dashboard${royaltyQuery(filters, { limit: String(limit) })}`,
+    ),
+  imports: () => apiRequest<RoyaltyImport[]>('/admin/royalties/imports'),
+  importReport: (file: File) =>
+    apiRequest<RoyaltyImport>(
+      `/admin/royalties/imports?${new URLSearchParams({ filename: file.name })}`,
+      { method: 'POST', rawBody: file, contentType: 'text/csv' },
+    ),
+  exportCsv: (filters: RoyaltyFilters = {}) =>
+    apiRequest<Blob>(`/admin/royalties/export${royaltyQuery(filters)}`, { asBlob: true }),
 }

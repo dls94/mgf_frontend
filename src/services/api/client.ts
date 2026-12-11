@@ -16,6 +16,11 @@ type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
 interface RequestOptions {
   method?: HttpMethod
   body?: unknown
+  /** Corps envoyé tel quel (fichier), avec son type de contenu. */
+  rawBody?: Blob | string
+  contentType?: string
+  /** Renvoie la réponse brute en Blob (téléchargement de fichier). */
+  asBlob?: boolean
 }
 
 let authToken: string | null = null
@@ -33,11 +38,13 @@ export function setUnauthorizedHandler(handler: (() => void) | null): void {
 
 export async function apiRequest<T = void>(
   path: string,
-  { method = 'GET', body }: RequestOptions = {},
+  { method = 'GET', body, rawBody, contentType, asBlob = false }: RequestOptions = {},
 ): Promise<T> {
   const headers: Record<string, string> = {}
 
-  if (body !== undefined) {
+  if (rawBody !== undefined) {
+    headers['Content-Type'] = contentType ?? 'application/octet-stream'
+  } else if (body !== undefined) {
     headers['Content-Type'] = 'application/json'
   }
 
@@ -51,7 +58,7 @@ export async function apiRequest<T = void>(
     response = await fetch(`${API_BASE_URL}${path}`, {
       method,
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: rawBody ?? (body === undefined ? undefined : JSON.stringify(body)),
     })
   } catch {
     throw new ApiError(0, 'Serveur injoignable. Vérifiez que l’API est démarrée.')
@@ -69,6 +76,10 @@ export async function apiRequest<T = void>(
 
   if (response.status === 204) {
     return undefined as T
+  }
+
+  if (asBlob) {
+    return response.blob() as Promise<T>
   }
 
   return response.json() as Promise<T>
