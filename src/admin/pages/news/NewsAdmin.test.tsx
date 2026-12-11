@@ -24,6 +24,7 @@ const news = {
   title: 'Nouvel album',
   content: 'Il arrive.',
   cover_image_url: null,
+  link_url: null,
   is_published: false,
   published_at: null,
   created_at: '2026-12-01T10:00:00Z',
@@ -61,12 +62,19 @@ describe('actualités', () => {
 
     await userEvent.type(screen.getByLabelText('Titre'), 'Nouvel album')
     await userEvent.type(screen.getByLabelText('Texte'), 'Il arrive.')
+    await userEvent.type(screen.getByLabelText('Lien (URL)'), 'youtube')
+    await userEvent.click(screen.getByRole('button', { name: 'Créer l’actualité' }))
+    expect(screen.getByText('Lien invalide (https://…).')).toBeInTheDocument()
+
+    await userEvent.clear(screen.getByLabelText('Lien (URL)'))
+    await userEvent.type(screen.getByLabelText('Lien (URL)'), 'https://www.youtube.com/@magnify')
     await userEvent.click(screen.getByRole('button', { name: 'Créer l’actualité' }))
 
     expect(newsApi.create).toHaveBeenCalledWith({
       title: 'Nouvel album',
       content: 'Il arrive.',
       cover_image_url: null,
+      link_url: 'https://www.youtube.com/@magnify',
     })
     expect(await screen.findByText('liste des actus')).toBeInTheDocument()
   })
