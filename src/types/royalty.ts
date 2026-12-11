@@ -7,6 +7,7 @@ export interface RoyaltyImport {
   last_date_inserted: string
   total_earnings_usd: number
   imported_by: string | null
+  distributor: string
   imported_at: string
 }
 
@@ -35,6 +36,7 @@ export interface RoyaltyDashboard {
   by_track: RoyaltyBucket[]
   by_store: RoyaltyBucket[]
   by_country: RoyaltyBucket[]
+  by_distributor: RoyaltyBucket[]
   /** Mois convertis avec un taux BCE pas encore publié (estimation). */
   estimated_months: string[]
 }
@@ -47,4 +49,5 @@ export interface RoyaltyFilters {
   isrc?: string
   store?: string
   country?: string
+  distributor?: string
 }
