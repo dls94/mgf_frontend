@@ -13,9 +13,10 @@ interface NewsForm {
   title: string
   content: string
   cover_image_url: string
+  link_url: string
 }
 
-const EMPTY: NewsForm = { title: '', content: '', cover_image_url: '' }
+const EMPTY: NewsForm = { title: '', content: '', cover_image_url: '', link_url: '' }
 
 function validate(form: NewsForm): FormErrors<NewsForm> {
   const errors: FormErrors<NewsForm> = {}
@@ -24,6 +25,8 @@ function validate(form: NewsForm): FormErrors<NewsForm> {
   if (!form.content.trim()) errors.content = 'Le texte est obligatoire.'
   if (form.cover_image_url.trim() && !isUrl(form.cover_image_url))
     errors.cover_image_url = 'Lien invalide (https://…).'
+  if (form.link_url.trim() && !isUrl(form.link_url))
+    errors.link_url = 'Lien invalide (https://…).'
   return errors
 }
 
@@ -45,6 +48,7 @@ function NewsFormPage() {
           title: news.title,
           content: news.content,
           cover_image_url: news.cover_image_url ?? '',
+          link_url: news.link_url ?? '',
         }),
       )
       .catch((err: unknown) => setApiError(errorMessage(err)))
@@ -67,6 +71,7 @@ function NewsFormPage() {
       title: form.title.trim(),
       content: form.content.trim(),
       cover_image_url: emptyToNull(form.cover_image_url),
+      link_url: emptyToNull(form.link_url),
     }
 
     setSaving(true)
@@ -105,6 +110,13 @@ function NewsFormPage() {
           <Field label="Image (URL)" error={errors.cover_image_url}>
             <input type="url" {...bind('cover_image_url')} />
           </Field>
+          <Field label="Lien (URL)" error={errors.link_url}>
+            <input type="url" placeholder="https://www.youtube.com/…" {...bind('link_url')} />
+          </Field>
+          <p className="admin-muted">
+            Si un lien est renseigné, l’actu devient cliquable sur le site (ouverture dans un nouvel
+            onglet).
+          </p>
           <p className="admin-muted">
             Une nouvelle actualité est enregistrée en brouillon : publiez-la depuis la liste.
           </p>

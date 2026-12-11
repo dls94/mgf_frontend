@@ -183,6 +183,20 @@
   color: var(--color-text-soft);
 }
 
+.agenda__list .agenda__news-link {
+  margin-left: 0;
+  color: var(--color-text-soft);
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.agenda__list .agenda__news-link:hover,
+.agenda__list .agenda__news-link:focus-visible {
+  color: var(--color-gold);
+  text-decoration: underline;
+}
+
 .agenda__list--news time {
   font-size: 0.8rem;
   font-weight: 500;

@@ -129,6 +129,7 @@ export interface NewsPayload {
   title: string
   content: string
   cover_image_url: string | null
+  link_url: string | null
 }
 
 export const newsApi = {

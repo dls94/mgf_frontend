@@ -145,7 +145,19 @@ function Home() {
                 <ul className="agenda__list agenda__list--news">
                   {latestNews.map((item) => (
                     <li key={item.id}>
-                      <span className="agenda__news-title">{item.title}</span>
+                      {item.link_url ? (
+                        <a
+                          className="agenda__news-title agenda__news-link"
+                          href={item.link_url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {item.title}
+                          <span aria-hidden="true"> ↗</span>
+                        </a>
+                      ) : (
+                        <span className="agenda__news-title">{item.title}</span>
+                      )}
                       {item.published_at && (
                         <time dateTime={item.published_at}>
                           {formatShortDate(item.published_at)}

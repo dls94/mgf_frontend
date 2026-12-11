@@ -64,6 +64,7 @@ const news = {
   title: 'Nouvelle vidéo lyrics disponible',
   content: 'Le clip est en ligne.',
   cover_image_url: null,
+  link_url: null,
   is_published: true,
   published_at: '2026-12-01T10:00:00',
   created_at: '2026-12-01T10:00:00',
@@ -203,6 +204,30 @@ describe('Home', () => {
     const agenda = section(/concerts & événements/i)
     expect(within(agenda).getByRole('heading', { name: /actus du label/i })).toBeInTheDocument()
     expect(await within(agenda).findByText('Nouvelle vidéo lyrics disponible')).toBeInTheDocument()
+  })
+
+  it('rend une actu cliquable vers son lien, dans un nouvel onglet', async () => {
+    vi.mocked(getPublishedNews).mockResolvedValue([
+      { ...news, link_url: 'https://www.youtube.com/@magnifymusic' },
+    ])
+    renderHome()
+
+    const link = await within(section(/concerts & événements/i)).findByRole('link', {
+      name: /nouvelle vidéo lyrics disponible/i,
+    })
+    expect(link).toHaveAttribute('href', 'https://www.youtube.com/@magnifymusic')
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', 'noreferrer')
+  })
+
+  it('n’affiche pas de lien pour une actu sans lien', async () => {
+    renderHome()
+
+    const agenda = section(/concerts & événements/i)
+    await within(agenda).findByText('Nouvelle vidéo lyrics disponible')
+    expect(
+      within(agenda).queryByRole('link', { name: /nouvelle vidéo lyrics disponible/i }),
+    ).not.toBeInTheDocument()
   })
 
   it('indique l’absence d’actualités', async () => {
