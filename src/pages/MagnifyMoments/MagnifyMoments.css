@@ -29,14 +29,6 @@
   background: linear-gradient(180deg, var(--moments-bg) 0%, var(--moments-bg-deep) 100%);
 }
 
-.moments__kicker {
-  margin: 0 0 var(--space-xs);
-  color: var(--moments-accent);
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
 .moments h1,
 .moments h2 {
   font-family: var(--moments-font-title);

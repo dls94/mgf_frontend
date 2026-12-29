@@ -42,6 +42,12 @@ describe('Magnify Moments', () => {
     expect(screen.getByText('Deuxième paragraphe.')).toBeInTheDocument()
   })
 
+  it('n’affiche pas de texte au-dessus du logo', () => {
+    render(<MagnifyMoments />)
+
+    expect(screen.queryByText(/une émission magnify music/i)).not.toBeInTheDocument()
+  })
+
   it('affiche un texte par défaut si la présentation n’est pas encore rédigée', async () => {
     vi.mocked(getMomentsPage).mockResolvedValue(null)
     render(<MagnifyMoments />)
