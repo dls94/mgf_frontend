@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 import type { Artist } from '../../../types/artist'
 import type { Release } from '../../../types/release'
-import { RELEASE_TYPE_LABELS, truncate } from '../../../utils/format'
+import { RELEASE_TYPE_LABELS } from '../../../utils/format'
 import { listenUrl } from '../../../utils/release'
 
 interface FeaturedReleaseProps {
@@ -48,8 +48,6 @@ function FeaturedRelease({ release, artist }: FeaturedReleaseProps) {
           </Link>
         </div>
       </div>
-
-      {artist?.bio && <p className="featured__bio">{truncate(artist.bio, 220)}</p>}
     </div>
   )
 }

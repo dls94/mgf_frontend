@@ -51,7 +51,7 @@
 /* À la une */
 .featured {
   display: grid;
-  grid-template-columns: minmax(160px, 260px) minmax(200px, 1fr) minmax(200px, 1fr);
+  grid-template-columns: minmax(160px, 260px) minmax(200px, 1fr);
   align-items: center;
   gap: var(--space-lg);
 }
@@ -111,13 +111,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs);
-}
-
-.featured__bio {
-  margin: 0;
-  color: var(--color-text-soft);
-  font-size: 0.95rem;
-  line-height: 1.6;
 }
 
 /* Catalogue */
@@ -213,10 +206,6 @@
 @media (max-width: 900px) {
   .featured {
     grid-template-columns: minmax(140px, 200px) 1fr;
-  }
-
-  .featured__bio {
-    grid-column: 1 / -1;
   }
 
   .catalogue-grid {

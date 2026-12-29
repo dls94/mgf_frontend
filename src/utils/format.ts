@@ -20,13 +20,6 @@ export function formatLongDate(isoDate: string): string {
   )
 }
 
-/** Coupe un texte trop long à la fin d'un mot. */
-export function truncate(text: string, max: number): string {
-  if (text.length <= max) return text
-  const cut = text.slice(0, max)
-  return `${cut.slice(0, cut.lastIndexOf(' ') > 0 ? cut.lastIndexOf(' ') : max).trimEnd()}…`
-}
-
 /** Des plus récentes aux plus anciennes. */
 export function newestFirst<T extends { release_date: string }>(items: T[]): T[] {
   return [...items].sort((a, b) => b.release_date.localeCompare(a.release_date))
