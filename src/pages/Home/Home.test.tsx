@@ -106,7 +106,7 @@ describe('Home', () => {
     expect(await within(block).findByRole('heading', { name: 'Écho Urbain' })).toBeInTheDocument()
     expect(within(block).getByText(/nouvelle sortie/i)).toBeInTheDocument()
     expect(await within(block).findByText('Léo Disco')).toBeInTheDocument()
-    expect(within(block).getByText(/scène électro-funk/i)).toBeInTheDocument()
+    expect(within(block).queryByText(/scène électro-funk/i)).not.toBeInTheDocument()
     expect(within(block).getByRole('img', { name: /écho urbain/i })).toBeInTheDocument()
     expect(within(block).getByRole('link', { name: /écouter/i })).toHaveAttribute(
       'href',
