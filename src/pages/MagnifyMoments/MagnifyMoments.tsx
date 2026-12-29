@@ -51,7 +51,6 @@ function MagnifyMoments() {
     <div className="moments">
       <header className="moments__hero">
         <div className="moments__inner">
-          <p className="moments__kicker">Une émission Magnify Music</p>
           <h1 className="moments__logo">
             <img src={logo} alt={title} width={356} height={136} />
           </h1>
