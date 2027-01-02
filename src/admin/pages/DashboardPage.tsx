@@ -7,17 +7,19 @@ import {
   newsApi,
   releasesApi,
 } from '../../services/api/admin'
+import { useAuth } from '../../auth/AuthContext'
 import { ErrorBanner, Loading } from '../components/Feedback'
 import { formatDateTime } from '../format'
 import { useAsync } from '../../hooks/useAsync'
 
-async function loadDashboard() {
+async function loadDashboard(isAdmin: boolean) {
   const [artists, releases, events, news, messages, featured] = await Promise.all([
     artistsApi.list(),
     releasesApi.list(),
     eventsApi.list(),
     newsApi.list(),
-    messagesApi.list(),
+    // Messages de contact : réservés aux administrateurs.
+    isAdmin ? messagesApi.list() : null,
     releasesApi.getFeatured(),
   ])
   return { artists, releases, events, news, messages, featured }
@@ -28,7 +30,9 @@ function plural(count: number, word: string): string {
 }
 
 function DashboardPage() {
-  const { data, error, loading } = useAsync(loadDashboard)
+  const { user } = useAuth()
+  const isAdmin = user?.role === 'ADMIN'
+  const { data, error, loading } = useAsync(() => loadDashboard(isAdmin))
 
   return (
     <section className="admin-page">
@@ -67,14 +71,16 @@ function DashboardPage() {
                 {plural(data.news.filter((n) => !n.is_published).length, 'brouillon')}
               </span>
             </Link>
-            <Link to="/admin/messages" className="admin-stat">
-              <span className="admin-stat__value">{data.messages.length}</span>
-              <span className="admin-stat__label">Messages</span>
-              <span className="admin-stat__detail">
-                {data.messages.filter((m) => !m.is_read).length} non lu
-                {data.messages.filter((m) => !m.is_read).length > 1 ? 's' : ''}
-              </span>
-            </Link>
+            {data.messages && (
+              <Link to="/admin/messages" className="admin-stat">
+                <span className="admin-stat__value">{data.messages.length}</span>
+                <span className="admin-stat__label">Messages</span>
+                <span className="admin-stat__detail">
+                  {data.messages.filter((m) => !m.is_read).length} non lu
+                  {data.messages.filter((m) => !m.is_read).length > 1 ? 's' : ''}
+                </span>
+              </Link>
+            )}
           </div>
 
           <div className="admin-panels">
@@ -91,25 +97,27 @@ function DashboardPage() {
               )}
             </section>
 
-            <section className="admin-panel">
-              <h2>Derniers messages</h2>
-              {data.messages.length === 0 ? (
-                <p className="admin-muted">Aucun message.</p>
-              ) : (
-                <ul className="admin-list">
-                  {[...data.messages]
-                    .sort((a, b) => b.created_at.localeCompare(a.created_at))
-                    .slice(0, 5)
-                    .map((message) => (
-                      <li key={message.id} className={message.is_read ? '' : 'admin-list__unread'}>
-                        <Link to={`/admin/messages/${message.id}`}>{message.name}</Link>
-                        <span>{message.subject ?? 'Sans objet'}</span>
-                        <span className="admin-muted">{formatDateTime(message.created_at)}</span>
-                      </li>
-                    ))}
-                </ul>
-              )}
-            </section>
+            {data.messages && (
+              <section className="admin-panel">
+                <h2>Derniers messages</h2>
+                {data.messages.length === 0 ? (
+                  <p className="admin-muted">Aucun message.</p>
+                ) : (
+                  <ul className="admin-list">
+                    {[...data.messages]
+                      .sort((a, b) => b.created_at.localeCompare(a.created_at))
+                      .slice(0, 5)
+                      .map((message) => (
+                        <li key={message.id} className={message.is_read ? '' : 'admin-list__unread'}>
+                          <Link to={`/admin/messages/${message.id}`}>{message.name}</Link>
+                          <span>{message.subject ?? 'Sans objet'}</span>
+                          <span className="admin-muted">{formatDateTime(message.created_at)}</span>
+                        </li>
+                      ))}
+                  </ul>
+                )}
+              </section>
+            )}
           </div>
         </>
       )}

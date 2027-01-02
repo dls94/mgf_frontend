@@ -5,12 +5,12 @@ import type { UserRole } from '../types/auth'
 import { useAuth } from './AuthContext'
 
 interface RequireRoleProps {
-  role: UserRole
+  roles: UserRole[]
   children: ReactNode
 }
 
-/** Protège une route : connexion obligatoire et rôle attendu. */
-function RequireRole({ role, children }: RequireRoleProps) {
+/** Protège une route : connexion obligatoire et un des rôles attendus. */
+function RequireRole({ roles, children }: RequireRoleProps) {
   const { user, logout } = useAuth()
   const location = useLocation()
 
@@ -18,7 +18,7 @@ function RequireRole({ role, children }: RequireRoleProps) {
     return <Navigate to="/admin/login" replace state={{ from: location.pathname }} />
   }
 
-  if (user.role !== role) {
+  if (!roles.includes(user.role)) {
     return (
       <main className="admin-denied">
         <h1>Accès réservé</h1>

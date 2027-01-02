@@ -1,6 +1,6 @@
 // src/types/auth.ts
 
-export type UserRole = 'ADMIN' | 'ARTIST'
+export type UserRole = 'ADMIN' | 'EDITOR' | 'ARTIST'
 
 export interface AuthenticatedUser {
   id: string

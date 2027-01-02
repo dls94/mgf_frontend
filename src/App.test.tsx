@@ -140,4 +140,16 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: /tableau de bord/i })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: /back-office/i })).toBeInTheDocument()
   })
+
+  it.each(['/admin/royalties', '/admin/messages', '/admin/users'])(
+    'refuse %s à un éditeur',
+    (path) => {
+      signIn('EDITOR')
+      window.history.pushState({}, '', path)
+
+      render(<App />)
+
+      expect(screen.getByText(/réservée aux administrateurs/i)).toBeInTheDocument()
+    },
+  )
 })

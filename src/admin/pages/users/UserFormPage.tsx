@@ -9,7 +9,7 @@ import ArtistSelect from '../../components/ArtistSelect'
 import Field from '../../components/Field'
 import { ErrorBanner, Loading } from '../../components/Feedback'
 import { errorMessage } from '../../../utils/errors'
-import { ROLE_LABELS } from '../../format'
+import { ROLE_HINTS, ROLE_LABELS } from '../../format'
 import { useArtists } from '../../useArtistNames'
 import { rightsLockReason, OWNER_PRIVATE_HINT } from '../../userRights'
 import { hasErrors, isEmail } from '../../validation'
@@ -140,7 +140,7 @@ function UserFormPage() {
               />
             </Field>
           )}
-          <Field label="Rôle" hint={lockReason ?? undefined}>
+          <Field label="Rôle" hint={lockReason ?? ROLE_HINTS[form.role]}>
             <select
               value={form.role}
               disabled={lockReason !== null}

@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { ReactNode } from 'react'
 
 import { setAuthToken, setUnauthorizedHandler } from '../services/api/client'
-import { login as loginRequest } from '../services/api/auth'
+import { getMe, login as loginRequest } from '../services/api/auth'
 import type { AuthenticatedUser } from '../types/auth'
 import { clearSession, loadSession, saveSession } from './session'
 import type { Session } from './session'
@@ -13,6 +13,8 @@ interface AuthContextValue {
   sessionExpired: boolean
   login: (email: string, password: string) => Promise<AuthenticatedUser>
   logout: () => void
+  /** Relit le compte (rôle, droits) auprès de l'API, sans bloquer en cas d'échec. */
+  refreshUser: () => Promise<void>
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
@@ -58,9 +60,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setSessionExpired(false)
   }, [endSession])
 
+  const refreshUser = useCallback(async () => {
+    const before = loadSession()
+    if (!before) return
+
+    try {
+      const user = await getMe()
+      // Déconnexion ou changement de compte entre-temps : on ne touche à rien.
+      if (loadSession()?.token !== before.token) return
+      const next = { token: before.token, user }
+      saveSession(next)
+      setSession(next)
+    } catch {
+      // Jeton refusé : déjà traité par le client. Panne réseau : on garde la session.
+    }
+  }, [])
+
   const value = useMemo(
-    () => ({ user: session?.user ?? null, sessionExpired, login, logout }),
-    [session, sessionExpired, login, logout],
+    () => ({ user: session?.user ?? null, sessionExpired, login, logout, refreshUser }),
+    [session, sessionExpired, login, logout, refreshUser],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

@@ -4,6 +4,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 
 import logo from '../../assets/logo.png'
 import { useAuth } from '../../auth/AuthContext'
+import { canAccessBackOffice } from '../../auth/roles'
 import Field from '../components/Field'
 import { ErrorBanner } from '../components/Feedback'
 import { errorMessage } from '../../utils/errors'
@@ -37,7 +38,7 @@ function LoginPage() {
   const [apiError, setApiError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
 
-  if (user?.role === 'ADMIN') {
+  if (canAccessBackOffice(user?.role)) {
     return <Navigate to={from} replace />
   }
 

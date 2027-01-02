@@ -5,7 +5,7 @@ import { renderAt, signIn } from '../test/auth'
 import RequireRole from './RequireRole'
 
 const protectedPage = (
-  <RequireRole role="ADMIN">
+  <RequireRole roles={['ADMIN', 'EDITOR']}>
     <p>contenu admin</p>
   </RequireRole>
 )
@@ -24,6 +24,14 @@ describe('RequireRole', () => {
 
   it('affiche la page à un administrateur', () => {
     signIn('ADMIN')
+
+    renderAt(protectedPage, { path: '/admin' })
+
+    expect(screen.getByText('contenu admin')).toBeInTheDocument()
+  })
+
+  it('affiche la page à un éditeur', () => {
+    signIn('EDITOR')
 
     renderAt(protectedPage, { path: '/admin' })
 
