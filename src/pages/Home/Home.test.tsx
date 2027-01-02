@@ -4,8 +4,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getArtists } from '../../services/api/artists'
 import { getUpcomingEvents } from '../../services/api/events'
+import { getPublishedMoments } from '../../services/api/moments'
 import { getPublishedNews } from '../../services/api/news'
 import { getFeaturedRelease, getReleases } from '../../services/api/releases'
+import type { Moment } from '../../types/moment'
 import type { Release } from '../../types/release'
 import Home from './Home'
 
@@ -15,6 +17,7 @@ vi.mock('../../services/api/releases', () => ({
   getFeaturedRelease: vi.fn(),
 }))
 vi.mock('../../services/api/events', () => ({ getUpcomingEvents: vi.fn() }))
+vi.mock('../../services/api/moments', () => ({ getPublishedMoments: vi.fn() }))
 vi.mock('../../services/api/news', () => ({ getPublishedNews: vi.fn() }))
 
 const artist = {
@@ -70,7 +73,25 @@ const news = {
   created_at: '2026-12-01T10:00:00',
 }
 
+function moment(guest: string, extra: Partial<Moment> = {}): Moment {
+  return {
+    id: guest,
+    guest_name: guest,
+    youtube_url: `https://youtu.be/${guest}`,
+    youtube_video_id: guest,
+    thumbnail_url: `https://i.ytimg.com/vi/${guest}/hqdefault.jpg`,
+    title: null,
+    description: null,
+    recorded_on: null,
+    is_published: true,
+    published_at: '2026-12-10T10:00:00Z',
+    created_at: '2026-12-10T10:00:00Z',
+    ...extra,
+  }
+}
+
 beforeEach(() => {
+  vi.mocked(getPublishedMoments).mockResolvedValue([])
   vi.mocked(getArtists).mockResolvedValue([artist])
   vi.mocked(getFeaturedRelease).mockResolvedValue(featured)
   vi.mocked(getReleases).mockResolvedValue(Array.from({ length: 10 }, (_, i) => release(i + 1)))
@@ -246,5 +267,45 @@ describe('Home', () => {
     expect(within(section(/notre catalogue/i)).getByRole('status')).toHaveTextContent(
       /chargement/i,
     )
+  })
+
+  it('affiche le dernier Magnify Moment publié, entre la une et le catalogue', async () => {
+    // L'API place les passages sans date en dernier, même s'ils sont plus récents.
+    vi.mocked(getPublishedMoments).mockResolvedValue([
+      moment('Ancien', { recorded_on: '2026-12-01' }),
+      moment('Nouveau', { title: 'Session live', published_at: '2027-01-03T18:00:00.123Z' }),
+    ])
+    renderHome()
+
+    const block = await screen.findByRole('region', { name: /dernier magnify moment/i })
+    expect(within(block).getByRole('heading', { name: 'Nouveau' })).toBeInTheDocument()
+    expect(within(block).getByText('Session live')).toBeInTheDocument()
+    expect(within(block).queryByText('Ancien')).not.toBeInTheDocument()
+
+    const watch = within(block).getByRole('link', { name: /regarder la vidéo/i })
+    expect(watch).toHaveAttribute('href', 'https://youtu.be/Nouveau')
+    expect(watch).toHaveAttribute('target', '_blank')
+    expect(within(block).getByRole('link', { name: /tous les passages/i })).toHaveAttribute(
+      'href',
+      '/magnify-moment',
+    )
+
+    const names = screen.getAllByRole('region').map((el) => el.getAttribute('aria-labelledby'))
+    expect(names.slice(1, 4)).toEqual([
+      'featured-heading',
+      'latest-moment-heading',
+      'catalogue-heading',
+    ])
+  })
+
+  it.each([
+    ['aucun passage n’est publié', () => Promise.resolve([])],
+    ['les passages ne se chargent pas', () => Promise.reject(new Error('Serveur injoignable.'))],
+  ])('masque le bloc Magnify Moment quand %s', async (_, loader) => {
+    vi.mocked(getPublishedMoments).mockImplementation(loader)
+    renderHome()
+
+    await within(section(/à la une/i)).findByRole('heading', { name: 'Écho Urbain' })
+    expect(screen.queryByText(/dernier magnify moment/i)).not.toBeInTheDocument()
   })
 })

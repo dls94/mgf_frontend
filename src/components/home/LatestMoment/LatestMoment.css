@@ -1,0 +1,86 @@
+/* Couleurs : variables de la charte Magnify Moment (voir MagnifyMoments.css). */
+.latest-moment {
+  padding: clamp(2rem, 5vw, 3rem) 0;
+}
+
+.latest-moment__inner {
+  display: grid;
+  grid-template-columns: minmax(220px, 400px) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-lg);
+  width: min(100% - 2.5rem, var(--content-width));
+  margin: 0 auto;
+}
+
+.latest-moment__thumb {
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.moments .latest-moment__heading {
+  margin: 0 0 var(--space-xs);
+  color: var(--moments-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.latest-moment__guest {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.latest-moment__title,
+.latest-moment__date {
+  margin: 0.25rem 0 0;
+  color: var(--moments-text-soft);
+}
+
+.latest-moment__date {
+  color: var(--moments-accent);
+  font-size: 0.85rem;
+}
+
+.latest-moment__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.latest-moment__watch {
+  padding: 0.7rem 1.4rem;
+  color: var(--moments-bg-deep);
+  background: var(--moments-text);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.latest-moment__watch:hover {
+  background: var(--moments-accent);
+}
+
+.latest-moment__all {
+  color: var(--moments-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.latest-moment a:focus-visible {
+  outline: 2px solid var(--moments-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .latest-moment__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+  }
+}

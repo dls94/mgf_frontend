@@ -2,14 +2,17 @@ import { Link } from 'react-router-dom'
 
 import FeaturedRelease from '../../components/home/FeaturedRelease/FeaturedRelease'
 import Hero from '../../components/home/Hero/Hero'
+import LatestMoment from '../../components/home/LatestMoment/LatestMoment'
 import ReleaseCard from '../../components/releases/ReleaseCard/ReleaseCard'
 import LoadState from '../../components/ui/LoadState'
 import { useAsync } from '../../hooks/useAsync'
 import { getArtists } from '../../services/api/artists'
 import { getUpcomingEvents } from '../../services/api/events'
+import { getPublishedMoments } from '../../services/api/moments'
 import { getPublishedNews } from '../../services/api/news'
 import { getFeaturedRelease, getReleases } from '../../services/api/releases'
 import { formatShortDate, newestFirst } from '../../utils/format'
+import { latestPublished } from '../../utils/moment'
 import './Home.css'
 
 const CATALOGUE_SIZE = 8
@@ -22,12 +25,14 @@ function Home() {
   const releases = useAsync(getReleases)
   const events = useAsync(getUpcomingEvents)
   const news = useAsync(getPublishedNews)
+  const moments = useAsync(getPublishedMoments)
 
   const artistById = (id: string | null) =>
     (id && artists.data?.find((artist) => artist.id === id)) || null
 
   const catalogue = newestFirst(releases.data ?? []).slice(0, CATALOGUE_SIZE)
   const agenda = (events.data ?? []).slice(0, AGENDA_SIZE)
+  const latestMoment = latestPublished(moments.data ?? [])
   const latestNews = (news.data ?? []).slice(0, NEWS_SIZE)
 
   return (
@@ -58,6 +63,9 @@ function Home() {
           </LoadState>
         </div>
       </section>
+
+      {/* Bloc secondaire : masqué tant qu'il n'y a pas de passage à montrer. */}
+      {latestMoment && <LatestMoment moment={latestMoment} />}
 
       <section
         className="home-section home-section--navy"
