@@ -1,7 +1,8 @@
-import { render, screen, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
-import { describe, expect, it, vi } from 'vitest'
+import { screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import { messagesApi } from '../../services/api/admin'
+import { renderAt, signIn } from '../../test/auth'
 import DashboardPage from './DashboardPage'
 
 vi.mock('../../services/api/admin', () => ({
@@ -28,13 +29,12 @@ vi.mock('../../services/api/admin', () => ({
   },
 }))
 
+afterEach(() => localStorage.clear())
+
 describe('DashboardPage', () => {
   it('résume le contenu du site', async () => {
-    render(
-      <MemoryRouter>
-        <DashboardPage />
-      </MemoryRouter>,
-    )
+    signIn('ADMIN')
+    renderAt(<DashboardPage />)
 
     const artists = await screen.findByRole('link', { name: /artistes/i })
     expect(within(artists).getByText('2')).toBeInTheDocument()
@@ -43,5 +43,15 @@ describe('DashboardPage', () => {
     expect(screen.getByRole('link', { name: /messages/i })).toHaveTextContent('1 non lu')
     expect(screen.getByText('Echo Urbain')).toBeInTheDocument()
     expect(screen.getByText('Alice')).toBeInTheDocument()
+  })
+
+  it('n’affiche ni ne demande les messages pour un éditeur', async () => {
+    vi.mocked(messagesApi.list).mockClear()
+    signIn('EDITOR')
+    renderAt(<DashboardPage />)
+
+    expect(await screen.findByRole('link', { name: /sorties/i })).toBeInTheDocument()
+    expect(screen.queryByText(/messages/i)).not.toBeInTheDocument()
+    expect(messagesApi.list).not.toHaveBeenCalled()
   })
 })

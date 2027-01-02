@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 
 import logo from '../../assets/logo.png'
@@ -10,14 +11,20 @@ const LINKS = [
   { to: '/admin/events', label: 'Événements' },
   { to: '/admin/news', label: 'Actualités' },
   { to: '/admin/moments', label: 'Magnify Moment' },
-  { to: '/admin/messages', label: 'Messages' },
-  { to: '/admin/royalties', label: 'Revenus' },
-  { to: '/admin/users', label: 'Utilisateurs' },
+  { to: '/admin/messages', label: 'Messages', adminOnly: true },
+  { to: '/admin/royalties', label: 'Revenus', adminOnly: true },
+  { to: '/admin/users', label: 'Utilisateurs', adminOnly: true },
 ]
 
 function AdminLayout() {
-  const { user, logout } = useAuth()
+  const { user, logout, refreshUser } = useAuth()
   const navigate = useNavigate()
+  const links = LINKS.filter((link) => !link.adminOnly || user?.role === 'ADMIN')
+
+  // Le rôle a pu changer depuis la connexion.
+  useEffect(() => {
+    void refreshUser()
+  }, [refreshUser])
 
   return (
     <div className="admin">
@@ -26,7 +33,7 @@ function AdminLayout() {
           <img src={logo} alt="Magnify Music" />
         </NavLink>
         <nav aria-label="Navigation du back-office">
-          {LINKS.map((link) => (
+          {links.map((link) => (
             <NavLink key={link.to} to={link.to} end={link.end}>
               {link.label}
             </NavLink>
@@ -48,7 +55,8 @@ function AdminLayout() {
           </button>
         </div>
       </aside>
-      <div className="admin__content">
+      {/* key : les pages se rechargent si le rôle change. */}
+      <div className="admin__content" key={user?.role}>
         <Outlet />
       </div>
     </div>

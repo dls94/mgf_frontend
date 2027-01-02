@@ -34,7 +34,8 @@ VITE_SOCIAL_TIKTOK_URL=https://tiktok.com/@...
 ## Back-office
 
 - Adresse : `/admin` (redirige vers `/admin/login` si vous n'êtes pas connecté).
-- Réservé aux comptes `ADMIN`. Un compte `ARTIST` voit « Accès réservé » en attendant
+- Comptes `ADMIN` : accès complet. Comptes `EDITOR` : contenu du site uniquement (ni revenus,
+  ni messages, ni utilisateurs). Un compte `ARTIST` voit « Accès réservé » en attendant
   l'espace artiste.
 - Premier administrateur : depuis `mgf_api/mgf_api`, `PYTHONPATH=src:. uv run python -m scripts.create_admin`.
 - La session (jeton JWT) est gardée dans le navigateur jusqu'à son expiration ; si l'API

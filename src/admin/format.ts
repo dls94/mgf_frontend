@@ -37,4 +37,14 @@ export const EVENT_TYPE_LABELS = {
   NEWS: 'Annonce',
 } as const
 
-export const ROLE_LABELS = { ADMIN: 'Administrateur', ARTIST: 'Artiste' } as const
+export const ROLE_LABELS = {
+  ADMIN: 'Administrateur',
+  EDITOR: 'Éditeur',
+  ARTIST: 'Artiste',
+} as const
+
+export const ROLE_HINTS = {
+  ADMIN: 'Accès complet : contenu du site, revenus, messages et comptes.',
+  EDITOR: 'Gère le contenu du site, sans accès aux revenus, aux messages ni aux comptes.',
+  ARTIST: 'Pas d’accès au back-office. L’espace artiste arrive plus tard.',
+} as const

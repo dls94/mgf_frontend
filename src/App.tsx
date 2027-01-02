@@ -1,5 +1,6 @@
 import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom'
 
+import AdminOnly from './admin/components/AdminOnly'
 import AdminLayout from './admin/components/AdminLayout'
 import AccountPage from './admin/pages/AccountPage'
 import ArtistFormPage from './admin/pages/artists/ArtistFormPage'
@@ -23,6 +24,7 @@ import UserListPage from './admin/pages/users/UserListPage'
 import './admin/admin.css'
 import { AuthProvider } from './auth/AuthContext'
 import RequireRole from './auth/RequireRole'
+import { BACK_OFFICE_ROLES } from './auth/roles'
 import Footer from './components/layout/Footer/Footer'
 import Header from './components/layout/Header/Header'
 import './components/layout/Header/Header.css'
@@ -71,7 +73,7 @@ function App() {
           <Route
             path="/admin"
             element={
-              <RequireRole role="ADMIN">
+              <RequireRole roles={BACK_OFFICE_ROLES}>
                 <AdminLayout />
               </RequireRole>
             }
@@ -93,12 +95,14 @@ function App() {
             <Route path="moments/new" element={<MomentFormPage />} />
             <Route path="moments/presentation" element={<MomentsPresentationPage />} />
             <Route path="moments/:id" element={<MomentFormPage />} />
-            <Route path="messages" element={<MessageListPage />} />
-            <Route path="messages/:id" element={<MessageDetailPage />} />
-            <Route path="royalties" element={<RoyaltiesPage />} />
-            <Route path="users" element={<UserListPage />} />
-            <Route path="users/new" element={<UserFormPage />} />
-            <Route path="users/:id" element={<UserFormPage />} />
+            <Route element={<AdminOnly />}>
+              <Route path="messages" element={<MessageListPage />} />
+              <Route path="messages/:id" element={<MessageDetailPage />} />
+              <Route path="royalties" element={<RoyaltiesPage />} />
+              <Route path="users" element={<UserListPage />} />
+              <Route path="users/new" element={<UserFormPage />} />
+              <Route path="users/:id" element={<UserFormPage />} />
+            </Route>
             <Route path="account" element={<AccountPage />} />
           </Route>
         </Routes>
